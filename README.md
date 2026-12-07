@@ -67,7 +67,7 @@ scripts/            reusable pipeline + analysis scripts (portable paths)
   metrics.py        original NumPy motion/QC metrics (speed, idle, MAD spikes, gripper)
   build_inventory.py probe_h5.py frames.py batch_evidence.py salvage_partial.py
   prepare_worker_input.py add_timeline.py derive_v11.py select_trainset.py
-  build_html.py viz_template.html   standalone visualization
+  build_html.py viz_template.html   standalone data-feature & quality explorer
 reference/          sample AIRS/LiteArm HDF5 backend (export_airs.py, inspect_airs_episode.py)
 aggregate_features.py  joint dataset + distributions + clustering
 SEMANTIC_SCHEMA.md  the Agent semantic annotation contract
@@ -76,6 +76,7 @@ config/             tags.example.json (copy to tags.json for your dataset)
 examples/           one frame sheet + its Agent analysis + numeric metrics
 docs/development.md architecture, data contracts, extending to other backends
 docs/display_glossary.md  unified natural-Chinese display wording (reader-facing)
+docs/viz_content_spec.md  HTML scope: objective features / quality, not training decisions
 third_party/        licenses of consulted reference projects
 ```
 
