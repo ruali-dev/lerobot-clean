@@ -2,23 +2,79 @@ English | [简体中文](README_zh.md)
 
 # lerobot-clean
 
-**Agent-native data curation for robot imitation learning.**
+**Audit and clean robot imitation-learning demonstrations before policy fine-tuning.**
 
-A lightweight **Scripts + Skill** toolkit that cleans robot demonstrations before
-policy fine-tuning — LeRobot-style HDF5 episodes first, with the AIRS / LiteArm
-schema as a sample backend. It runs offline and read-only: **no service, no WebUI,
-no database, no model-API calls.** The Coding Agent does the visual understanding,
-semantic judgment and orchestration; the scripts only produce deterministic
-evidence (numeric metrics, timestamp alignment, frame sheets) and assemble those
-judgments into distributions, motion clusters and offline reports.
+Before you feed teleoperation data into a policy fine-tune (a VLA or visuomotor model), `lerobot-clean` helps you inspect what is actually inside each trajectory. It uses a lightweight **Scripts + Skill** architecture and runs offline, read-only: **no background servers, no WebUI, no database, no model-API calls.** Deterministic Python scripts compute kinematic metrics and frame contact sheets; the Coding Agent does the visual inspection and semantic judgment; standalone builders compile everything into an interactive offline HTML explorer and A4 vector reports.
+
+> Built for LeRobot-style HDF5 trajectories first, with a complete sample backend for the AIRS / LiteArm schema.
 
 <p align="center">
   <img src="assets/demo.gif" width="520" alt="Policy rollout on the delivery-cabinet task: the arm opens the cabinet door, reaches in, lifts a paper bag out onto the table and closes the door again">
 </p>
 
-<p align="center"><em>Policy rollout on the delivery-cabinet task, 4× speed, looping — a policy demo, not one of the 314 audited demonstrations.</em></p>
+<p align="center"><em>4× speed policy rollout on the delivery-cabinet task (shown for task context; not one of the 314 audited episodes).</em></p>
 
-## What the toolkit produces
+## Why This Exists
+
+Real teleoperation batches mix in dirty data that looks like "success" but degrades policy learning:
+
+- **Mislabeled outcomes**: root attributes say `goal_reached` while the video does not show a clean successful run.
+- **Timeline drift**: camera streams and joint control logs span different windows, so visible motions and the low-dimensional state arrays disagree.
+- **Hidden human intervention**: operators routinely appear in frame during teleoperation; a few episodes contain real hand contact or takeover.
+- **Noisy folder labels**: recording directories often mix object materials and styles, so folder-based dataset splits introduce confounds.
+
+Instead of an opaque quality score, `lerobot-clean` pairs **interpretable, traceable** objective metrics with visual semantic labels per trajectory, leaving the keep-or-drop decision to you.
+
+## How It Works & Core Design
+
+```text
+episodes/*.h5 (read-only throughout)
+   │  build_inventory.py        Index episodes by recording timestamp (stable uid)
+   ▼
+work/inventory.json
+   │  batch_evidence.py         Kinematic & QC metrics on the 10 Hz aligned grid
+   │  probe_h5.py / frames.py   12-frame top + wrist overview contact sheets
+   │  salvage_partial.py        Recover single-camera or partial-stream episodes
+   ▼
+work/scan/<uid>/{metrics.json, sheets/overview_sheet01.png}
+   │  prepare_worker_input.py   Package raw features & batched sheet-review inputs
+   │  add_timeline.py           Camera-vs-control span ratio & coverage
+   ▼
+work/raw_features.jsonl  ──►  CODING AGENT inspects sheets → work/semantic/<uid>.json
+   │                          (object, scene, completion, actions & anomalies
+   │                           per SEMANTIC_SCHEMA.md)
+   ▼
+   │  aggregate_features.py     Merge metrics + semantics; rule groups & k-means
+   │  derive_v11.py             Derive state flags (e.g. in-frame vs. physical intervention)
+   │  select_trainset.py        Apply 11 hard quality filters → clean candidate pool
+   ▼
+work/{dataset.jsonl, distributions.json, groups.json, selection.json}
+   │  build_html.py             Single-file offline HTML explorer
+   │  build_print_html.py       Print-native A4 vector PDF report
+   ▼
+Audited dataset + offline reports
+```
+
+Four core design rules:
+
+- **Stable UIDs**: every episode is keyed by its recording timestamp parsed from the filename—never by folder path. Reorganizing directories never invalidates an audit.
+- **Facts vs. inference separated**: deterministic numbers and HDF5 attributes live in `raw_features.jsonl` and `metrics_flat/`; visual labels live in `semantic/<uid>.json`. Neither overwrites the other, so refining visual prompts never recomputes kinematics.
+- **Resumable by default**: every pipeline stage tracks progress by `uid` and skips completed episodes on rerun.
+- **Strictly read-only**: source recording directories are never moved, renamed, or modified.
+
+## What the Agent Reads & What the Toolkit Produces
+
+**1. Input to the Coding Agent:**
+
+Scripts render a dual-view contact sheet per episode (12 evenly sampled frames each from the top and wrist cameras, with timestamps). The Agent inspects the grid against `SEMANTIC_SCHEMA.md` and emits structured JSON annotations:
+
+![Overview frame sheet of one demonstration: top-camera row and wrist-camera row, 12 sampled frames each, 0 to 40 seconds](examples/sheet.jpg)
+
+*The single authorized public demonstration episode (0–40 s); every visual judgment is written from sheets like this.*
+
+**2. Offline reports after the audit:**
+
+No backend service needed: a standalone interactive HTML explorer and print-native A4 vector reports:
 
 ![Overview of the 314-episode run: episode counts, object category, task completeness, camera configuration, person in frame, intervention level and duration histogram](examples/case-study-314/assets/report-overview.png)
 
@@ -26,164 +82,101 @@ judgments into distributions, motion clusters and offline reports.
 
 ![Motion clustering: speed-versus-duration scatter, five motion-style cards, top feature combinations and style-by-object heatmap](examples/case-study-314/assets/report-clusters.png)
 
-*300 dpi exports of the vector A4 report from the 314-episode run (English annotation).*
+*300 dpi exports of the 314-episode vector A4 report (English annotation).*
 
-## What the Agent reads
+## Case Study: Auditing 314 Delivery-Cabinet Demonstrations
 
-![Overview frame sheet of one demonstration: top-camera row and wrist-camera row, 12 sampled frames each, 0 to 40 seconds](examples/sheet.jpg)
+We ran the full pipeline on 314 private teleoperated episodes (dual cameras, 10 Hz control grid; task: open a delivery cabinet, place the takeout bag on the table, close the door):
 
-*The one authorized public episode, two cameras (top + wrist), 12 sampled frames each — the sheet every semantic judgment is written from.*
+- **Task completion**: 291 complete, 12 aborted, 7 partial, 3 unclear, 1 failed.
+- **Mislabeled outcomes**: 13 episodes marked `goal_reached` contradicted the video.
+- **Structural & timeline issues**: 24 incomplete streams (16 wrist-only, 4 missing IK stream, 4 too short), 6 timeline mismatches, 3 low alignment-coverage episodes, 9 degenerate clips (6 strictly zero-motion).
+- **In-frame operator ≠ intervention**: a person appears in frame in 86 episodes (190 none, 38 unknown), but true physical contact or takeover occurred in only **9**.
+- **Folder name ≠ object class**: visual inspection identified 130 paper bags, 130 green bags, 35 other objects, 16 other plastic bags, 3 unknown—single collection batches mixed bag materials and styles.
+- **Five motion styles (k-means)**: smooth-clean (102), slow multi-regrasp (68), long multi-pause (66), short (65), end-idle (13).
+- **Execution anomalies**: miss-grasp in 66 episodes (84 events), slip in 60 (62 events), drop in 16, collision in 10; 125 episodes flagged for a second look.
 
-## Case study — 314 delivery-cabinet demonstrations
+Applying 11 hard quality filter rules (overlapping flags: strategy 46, structure 24, timeline 24, completeness 23, scene 20, low confidence 19, label mismatch 13, degenerate 9, physical intervention 9, top occlusion 7, unknown object 3) isolated **95** problematic episodes and left **219** clean candidates. Reports stay objective-only; any training-set decision is left to the operator.
 
-A full run on 314 private teleoperated episodes (top + wrist cameras, 10 Hz
-control grid): open a delivery cabinet, take a takeout bag onto the table, close
-the door. Every number comes from this repository's scripts plus Agent judgment.
+- Interactive offline explorer: [`examples/case-study-314/explorer.html`](examples/case-study-314/explorer.html)
+- 7-page A4 vector report: [`examples/case-study-314/report.pdf`](examples/case-study-314/report.pdf)
+- Profile & reproduction steps: [`examples/case-study-314/`](examples/case-study-314/)
 
-- **Completeness** — 291 complete, 12 aborted, 7 partial, 3 unclear, 1 failed.
-- **Outcome labels can be wrong** — 13 episodes' label contradicts the video.
-- **Structure** — 24 incomplete (16 wrist-only, 4 missing IK stream, 4 too short),
-  6 timeline-divergent, 3 low coverage, 9 degenerate (6 zero-motion).
-- **A person in frame is not an intervention** — someone appears in 86 episodes,
-  none in 190, unknown in 38; only **9** involve real physical contact or takeover.
-- **Directory tag ≠ object class** — 130 paper bags, 130 green bags, 35 other, 16
-  other plastic, 3 unknown: one batch mixes props, so the class is judged visually.
-- **Motion styles** (k-means, k=5) — smooth-clean 102, slow multi-regrasp 68,
-  long multi-pause 66, short 65, end-idle 13.
-- **Anomalies** — miss-grasp 84 events / 66 episodes, slip 62/60, drop 16/16,
-  collision 10/10; 125 episodes flagged for a second look.
-
-Hard gates G1–G11 flag **95 of 314** episodes (overlapping reasons: strategy 46, structure
-24, timeline 24, completeness 23, scene 20, low confidence 19, label mismatch 13,
-degenerate 9, intervention 9, top occlusion 7, object 3), leaving a clean candidate pool
-of **219**. Reports stay objective-only; any training-set decision is left to the operator.
-
-[`explorer.html`](examples/case-study-314/explorer.html) — interactive analysis of all 314
-episodes, offline · [`report.pdf`](examples/case-study-314/report.pdf) — 7-page A4 vector
-report · [`case-study-314/`](examples/case-study-314/) — profile and reproduce steps.
-
-**The raw robot demonstration dataset is not public.** This repository publishes only
-analysis products; real footage is limited to the single authorized example episode.
-
-## Why
-
-Raw demonstration batches mix successful runs with aborted recordings, truncated
-streams, human takeovers, mislabeled outcomes and inconsistent strategies; feeding
-all of them into a VLA fine-tune teaches out-of-distribution behaviour. This toolkit
-makes every episode's quality **interpretable and auditable** — deterministic
-metrics, Agent semantic features, motion clustering and offline reports, without a
-black-box scorer.
-
-## How it works
-
-```
-episodes/*.h5
-   │  build_inventory.py        stable uid = recording timestamp (path is mutable metadata)
-   ▼
-work/inventory.json
-   │  batch_evidence.py         per-episode numeric metrics + 10 Hz stream alignment
-   │  probe_h5.py / frames.py   + overview frame sheet (top & wrist rows)
-   │  salvage_partial.py        flexible alignment for structurally broken episodes
-   ▼
-work/scan/<uid>/{metrics.json, sheets/overview_sheet01.png}
-   │  prepare_worker_input.py   raw_features.jsonl + JPEG sheets + worker batches
-   │  add_timeline.py           camera-vs-grid span / coverage features
-   ▼
-work/raw_features.jsonl  ──►  CODING AGENT reads sheets, writes work/semantic/<uid>.json
-   │                          (object / scene / completeness / operation / anomalies,
-   │                           per SEMANTIC_SCHEMA.md — raw and semantic kept separate)
-   ▼
-   │  aggregate_features.py     joint dataset + distributions + rule groups + k-means clusters
-   │  derive_v11.py             assertion-level derived features (e.g. real human intervention)
-   │  select_trainset.py        hard quality gates → clean candidate pool
-   ▼
-work/{dataset.jsonl, distributions.json, groups.json, selection.json}
-   │  build_html.py             single standalone HTML explorer (filters + charts + sheets)
-   │  reference/export_airs.py  sample export to LeRobot format
-   ▼
-audited dataset + offline reports
-```
-
-Design invariants:
-
-- **Stable identity.** `uid` is the recording timestamp parsed from the filename,
-  not the directory path. Re-organising directories never invalidates an audit.
-- **Raw vs semantic separation.** Deterministic numbers/HDF5 attrs live in
-  `raw_features.jsonl` / `metrics_flat/`; Agent visual inference lives in
-  `semantic/<uid>.json`. They are never mixed.
-- **Resumable.** Every stage skips episodes already processed (keyed by uid).
-- **Read-only.** Source recordings are never moved or modified.
+> The raw private dataset is not published. This repository contains only redacted analysis artifacts and one authorized sample episode.
 
 ## Quickstart
 
 ```bash
+# 1. Environment setup (Python >= 3.9)
 python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt                # numpy, h5py, Pillow  (Python >= 3.9)
+pip install -r requirements.txt                # numpy, h5py, Pillow only
 
-python scripts/build_inventory.py /path/to/episodes       # 1. inventory (read-only source dir)
-python scripts/batch_evidence.py --workers 6              # 2. deterministic evidence (resumable)
+# 2. Extract deterministic metrics & contact sheets (read-only on source data)
+python scripts/build_inventory.py /path/to/episodes
+python scripts/batch_evidence.py --workers 6
 python scripts/salvage_partial.py
-python scripts/prepare_worker_input.py --batch-size 22    # 3. raw features + worker input packs
+python scripts/prepare_worker_input.py --batch-size 22
 python scripts/add_timeline.py
 
-# 4. AGENT STEP: read each sheet, write work/semantic/<uid>.json per SEMANTIC_SCHEMA.md
-#    (see SKILL.md — delegate small batches to worker subagents, keep raw/semantic separate)
+# 3. Visual semantic annotation (by the Coding Agent)
+#    Inspect work/sheets_flat/<uid>.jpg and write work/semantic/<uid>.json per SEMANTIC_SCHEMA.md
+#    See SKILL.md for full orchestration instructions
 
-python aggregate_features.py                              # 5. aggregate, derive, select
+# 4. Aggregate features, derive flags & filter candidates
+python aggregate_features.py
 python scripts/derive_v11.py
 python scripts/select_trainset.py
 
-python scripts/build_html.py                              # 6. single offline HTML explorer
-python scripts/build_print_html.py                        # 7. print-native A4 vector PDF
+# 5. Build offline reports (copy & fill the report profile first)
+cp config/report_profile.example.json config/report_profile.json
+python scripts/build_html.py          # Standalone offline HTML explorer
+python scripts/build_print_html.py    # Print-native A4 HTML (Edge prints it to vector PDF)
 ```
 
-Steps 6–7 read display content from `config/report_profile.json`
-(`cp config/report_profile.example.json config/report_profile.json`, then fill in
-titles / labels / cluster names); `build_print_pdf.py` / `build_pdf.py` need no browser.
+`build_print_pdf.py` / `build_pdf.py` need no browser.
 
-## Repository layout
+## For AI Agents
 
+If you are a Coding Agent operating in this repository for data cleaning or further development:
+
+1. **Start here**: read [`SKILL.md`](SKILL.md) for full workflow orchestration and [`SEMANTIC_SCHEMA.md`](SEMANTIC_SCHEMA.md) for the exact JSON output contract.
+2. **Read-only rule**: never move, rename, or modify files in the source HDF5 episode directory.
+3. **Storage isolation**: write visual annotations exclusively to `work/semantic/<uid>.json`; never overwrite `work/metrics_flat/<uid>.json` or `work/raw_features.jsonl`.
+4. **UID keying**: always index and deduplicate by recording timestamp `uid`, never infer object class from directory names.
+
+## Repository Layout
+
+```text
+lerobot-clean/
+├── SKILL.md                    # Instructions for Coding Agents running the full workflow
+├── SEMANTIC_SCHEMA.md          # Field definitions and rules for visual annotation
+├── aggregate_features.py       # Joins metrics + semantics; rule groups & motion clustering
+├── scripts/
+│   ├── common.py               # JSON contract & atomic file writes
+│   ├── metrics.py              # NumPy kinematic & QC metrics (speed, idle, MAD spikes, gripper)
+│   ├── build_inventory.py      # Indexes HDF5 files by recording-timestamp uid
+│   ├── probe_h5.py / frames.py # HDF5 inspection & dual-view contact-sheet rendering
+│   ├── batch_evidence.py       # Resumable batch extraction of metrics & sheets
+│   ├── salvage_partial.py      # Aligns single-camera or structurally incomplete episodes
+│   ├── prepare_worker_input.py # Packages inputs for batched Agent sheet review
+│   ├── add_timeline.py         # Camera-vs-grid span ratios & alignment coverage
+│   ├── derive_v11.py           # Rule-based derived boolean flags
+│   ├── select_trainset.py      # Hard quality filters → clean candidate pool list
+│   └── build_html.py / build_print_html.py / build_pdf.py / report_profile.py
+├── templates/                  # Generic HTML & print layout templates (dataset-agnostic)
+├── assets/                     # README display media (demo.gif)
+├── config/                     # Example tag & report profile configs (tags / report_profile)
+├── reference/                  # Sample AIRS / LiteArm HDF5 reader & LeRobot exporter
+├── examples/                   # 1 public sample sheet + redacted 314-episode case study
+└── docs/                       # Architecture guide, report template docs & display glossary
 ```
-scripts/            reusable pipeline + analysis scripts (portable paths)
-  common.py         RESULT_JSON contract + atomic JSON writes
-  metrics.py        original NumPy motion/QC metrics (speed, idle, MAD spikes, gripper)
-  build_inventory.py probe_h5.py frames.py batch_evidence.py salvage_partial.py
-  prepare_worker_input.py add_timeline.py derive_v11.py select_trainset.py
-  build_html.py build_print_html.py build_pdf.py  report builders (profile-driven)
-  report_profile.py  report profile loader (dataset display content)
-templates/          generic visual templates (viz_template.html, print.css)
-assets/             README display media (demo.gif)
-reference/          sample AIRS/LiteArm HDF5 backend (export_airs.py, inspect_airs_episode.py)
-aggregate_features.py  joint dataset + distributions + clustering
-SEMANTIC_SCHEMA.md  the Agent semantic annotation contract
-SKILL.md            instructions for a Coding Agent to run the whole workflow
-config/             tags.example.json + report_profile.example.json (copy & fill for your dataset)
-examples/           one public episode: frame sheet + Agent analysis + numeric metrics
-examples/case-study-314/  real 314-episode run: interactive HTML + A4 PDF + profile
-docs/development.md architecture, data contracts, extending to other backends
-docs/report_templates.md  reusable visualization & A4 report templates (profile vs template)
-docs/display_glossary.md · docs/viz_content_spec.md  display wording and HTML scope
-third_party/        licenses of consulted reference projects
-```
 
-`work/`, `audit/` and the full private reports are **gitignored**; a redacted public
-subset of one real run lives in [`examples/case-study-314/`](examples/case-study-314/).
+`work/`, `audit/` and the full private reports are **gitignored**; what ships is the redacted analysis subset (see [`examples/case-study-314/`](examples/case-study-314/)). The HTML explorer and A4 report are reusable across datasets: generic templates are separated from dataset-specific display content (the report profile)—see [`docs/report_templates.md`](docs/report_templates.md).
 
-The HTML explorer and the A4 report are reusable across datasets: generic templates
-are separated from dataset-specific display content, which lives in one report
-profile — see [`docs/report_templates.md`](docs/report_templates.md).
+## Supporting Other Dataset Schemas
 
-## Expected episode schema
+The sample backend (`reference/export_airs.py`) expects camera groups (`camera_top_rgb`, `camera_wrist_rgb`) with JPEG-encoded `data` and nanosecond `timestamps`; joint/command groups (`arm_joint_state`, `ik_joint_commands`) with a `data` matrix and a `columns` JSON attr; and root attrs such as `termination_reason`, `task_completed`, `recording_valid`. To adapt `lerobot-clean` to another LeRobot layout, implement a lightweight reader exposing the same `(timestamps, data, columns)` contract—see [`docs/development.md`](docs/development.md).
 
-The sample backend (`reference/export_airs.py`) expects camera groups (`camera_top_rgb`,
-`camera_wrist_rgb`) with JPEG-encoded `data` and a `timestamps` array (ns);
-`arm_joint_state` / `ik_joint_commands` groups with a `data` matrix and a `columns`
-JSON attr; and root attrs such as `termination_reason`, `task_completed`,
-`recording_valid`. Other LeRobot layouts need only a small reader exposing the same
-`(timestamps, data, columns)` contract — see `docs/development.md`.
+## License & Attribution
 
-## License & attribution
-
-Apache-2.0 (see `LICENSE`). Consulted reference projects and their licenses are listed
-in `NOTICE` and `third_party/`. `scripts/metrics.py` is an independent implementation;
-no code from the unlicensed *LeRobot Data Curation* project is redistributed.
+Licensed under Apache-2.0 (`LICENSE`). Consulted reference projects and their licenses are listed in `NOTICE` and `third_party/`. `scripts/metrics.py` is an independent clean-room implementation; no code from the unlicensed *LeRobot Data Curation* project is redistributed.
