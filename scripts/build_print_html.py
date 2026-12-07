@@ -266,10 +266,14 @@ def main():
         b += '<div class="card" style="border-color:rgb(%d,%d,%d)"><span class="n">%d 条</span><span class="t">%s</span>' % (*B.CLC[k], c['n'], B.CL[k])
         b += '<div class="p">时长 %.0fs · 速度 %.2f · 急动 %.1f · 收尾空等 %.2fs · 重抓事件 %.1f</div>' % (cen['duration_s'], cen['motion_ref_rad_s'], cen['n_accel_spikes'], cen['idle_trail_s'], cen['n_gripper_events'])
         b += '<div class="p">物体倾向 %s %d%% · 完整完成 %d%%</div></div>' % (B.OBJ.get(top, top), round(100 * oc.get(top, 0) / c['n']), round(100 * cc.get('complete', 0) / c['n']))
-    b += '<h3>高频特征组合 Top 8</h3><table>'
-    for grp in sorted(g['rule_groups'], key=lambda x: -x['n'])[:8]:
-        kk = grp['group_key']
-        b += '<tr><td>%s · %s · %s · 人入镜%s</td><td>%d 条</td></tr>' % (B.OBJ.get(kk['object_category'], ''), B.COMP.get(kk['completeness'], ''), B.CAM.get(kk['camera_config'], ''), '是' if kk['human_in_loop'] else '否', grp['n'])
+    b += '<h3>高频特征组合 Top 8（人入镜=断言级）</h3><table>'
+    combo = collections.Counter()
+    for r in rows:
+        h = B.V(dv[r['uid']], 'human_in_loop')
+        hl = '是' if h is True else ('否' if h is False else '未知')
+        combo[(r['object_category'], r['completeness'], r['camera_config'], hl)] += 1
+    for (oc, cp, cm, hl), nn in combo.most_common(8):
+        b += '<tr><td>%s · %s · %s · 人入镜%s</td><td>%d 条</td></tr>' % (B.OBJ.get(oc, oc), B.COMP.get(cp, cp), B.CAM.get(cm, cm), hl, nn)
     b += '</table>'
     cys = [B.CL[k] for k in range(5)]
     cmat = [[sum(1 for r in rows if clmap.get(r['uid']) == k and r['object_category'] == ok) for ok in oks] for k in range(5)]
