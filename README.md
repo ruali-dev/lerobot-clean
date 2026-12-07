@@ -1,3 +1,5 @@
+English | [简体中文](README_zh.md)
+
 # lerobot-clean
 
 **Agent-native data curation for robot imitation learning.**
