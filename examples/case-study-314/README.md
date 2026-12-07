@@ -68,17 +68,14 @@ clean candidate pool of 219. The reports stay objective-only
 
 ## Reports
 
-![interactive explorer](assets/explorer.png)
+![episode counts, category distributions and duration histogram](assets/report-overview.png)
 
-![overview KPIs and distribution panels](assets/explorer-dist.png)
+![operation distributions, alignment coverage and numeric summary](assets/report-distributions.png)
 
-![scatter and motion cluster cards](assets/explorer-cluster.png)
+![complete motion clustering: scatter, five style cards, feature combinations, style-object heatmap](assets/report-clusters.png)
 
-![report page 1 — overview](assets/report-p1.png)
-
-![report page 4 — motion clusters](assets/report-p4.png)
-
-![report page 6 — worked example](assets/report-p6.png)
+All figures are 300 dpi exports of the vector A4 report (English annotation),
+cropped to the content — no browser screenshots.
 
 ## Reproduce
 

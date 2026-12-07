@@ -11,10 +11,16 @@ orchestration; the scripts only produce deterministic evidence (numeric metrics,
 timestamp alignment, frame sheets) and assemble the Agent's judgments into
 distributions, motion clusters and offline visual reports.
 
+![episode counts, category distributions and duration histogram](examples/case-study-314/assets/report-overview.png)
+
+![operation distributions, alignment coverage and numeric summary](examples/case-study-314/assets/report-distributions.png)
+
+*Figures exported at 300 dpi from the A4 report of the 314-episode case study.*
+
 ![dual-camera overview sheet of one demonstration](examples/sheet.jpg)
 
-*One demonstration, two cameras (top + wrist), 12 sampled frames each — the
-public example episode, 0–40 s.*
+*Method example — one demonstration, two cameras (top + wrist), 12 sampled
+frames each: the public example episode, 0–40 s.*
 
 ## Why
 
@@ -172,9 +178,7 @@ interactive explorer plus A4 PDF report. **The raw demonstration dataset is not
 public** — only analysis products are shown, and real footage is limited to the
 one authorized example episode.
 
-![interactive explorer](examples/case-study-314/assets/explorer.png)
-
-![scatter and motion clusters](examples/case-study-314/assets/explorer-cluster.png)
+![complete motion clustering: scatter, five style cards, feature combinations, style-object heatmap](examples/case-study-314/assets/report-clusters.png)
 
 ## License & attribution
 
