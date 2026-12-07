@@ -167,9 +167,21 @@ def distributions(combined):
 
 def rule_groups(combined):
     sr = [r for r in combined if r["has_semantic"]]
+    # Assertion-level human presence (three-state). The legacy naive flag over-counted
+    # teleop bystanders; prefer features_v11 and fall back only when it is absent.
+    hv = {}
+    fp = os.path.join(WORK, "features_v11.jsonl")
+    if os.path.exists(fp):
+        for line in open(fp, encoding="utf-8"):
+            if line.strip():
+                rr = json.loads(line)
+                v = rr.get("derived", {}).get("human_in_loop")
+                v = v.get("v") if isinstance(v, dict) else v
+                hv[rr["uid"]] = True if v is True else (False if v is False else "unknown")
     groups = defaultdict(list)
     for r in sr:
-        key = (r["object_category"], r["completeness"], r["camera_config"], r["flags"]["human_in_loop"])
+        h = hv.get(r["uid"], r["flags"]["human_in_loop"])
+        key = (r["object_category"], r["completeness"], r["camera_config"], h)
         groups[key].append(r)
     out = []
     for k, ms in sorted(groups.items(), key=lambda kv: -len(kv[1])):

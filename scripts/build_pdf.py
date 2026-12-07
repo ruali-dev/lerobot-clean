@@ -357,7 +357,8 @@ def main():
     p.h2('高频特征组合（规则组 Top 8）')
     for grp in sorted(g['rule_groups'], key=lambda x: -x['n'])[:8]:
         kk = grp['group_key']
-        s = '%s · %s · %s · 人入镜%s' % (OBJ.get(kk['object_category'], kk['object_category']), COMP.get(kk['completeness'], kk['completeness']), CAM.get(kk['camera_config'], kk['camera_config']), '是' if kk['human_in_loop'] else '否')
+        hl = '是' if kk['human_in_loop'] is True else ('否' if kk['human_in_loop'] is False else '未知')
+        s = '%s · %s · %s · 人入镜%s' % (OBJ.get(kk['object_category'], kk['object_category']), COMP.get(kk['completeness'], kk['completeness']), CAM.get(kk['camera_config'], kk['camera_config']), hl)
         p.d.text((M, p.y), s, font=F(21), fill=INK)
         p.d.text((W - M, p.y), '%d 条' % grp['n'], font=F(21), fill=MUT, anchor='ra')
         p.y += 32

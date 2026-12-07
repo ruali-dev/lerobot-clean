@@ -64,6 +64,10 @@ end − start**. Consumers must use the duration, not treat the interval as a
 scalar (a past defect treated intervals as 0). `idle_spans` counts many short
 pauses separately — a "many pauses" episode can still have a short longest pause.
 
+`rule_groups`' human-presence dimension is assertion-level three-state
+(true / false / unknown) sourced from `features_v11.jsonl`; the legacy naive
+keyword flag (which over-counted teleop bystanders) is deprecated for grouping.
+
 ## Extending to another LeRobot backend
 
 The pipeline only needs a reader that exposes, per stream, `(timestamps_ns,
