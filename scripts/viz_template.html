@@ -29,6 +29,7 @@ svg text{font-family:var(--sans);fill:var(--mut)}
 .onn{fill:var(--paper)}
 .onl{fill:var(--ink)}
 .small{font-size:12px;color:var(--ink2)}
+.mut{color:var(--mut)}
 
 /* ---------- shell ---------- */
 .app{display:grid;grid-template-columns:292px minmax(0,1fr);align-items:start}
@@ -95,7 +96,7 @@ background:rgba(244,241,232,.93);backdrop-filter:blur(6px);border-bottom:1px sol
 .dist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 28px}
 .rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .rel2{margin-top:28px}
-.bar-row{display:grid;grid-template-columns:var(--lw,112px) minmax(0,1fr) 34px;gap:8px;align-items:center;height:20px;cursor:pointer}
+.bar-row{display:grid;grid-template-columns:var(--lw,116px) minmax(0,1fr) 34px;gap:8px;align-items:center;height:20px;cursor:pointer}
 .bl{font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bt{height:8px;background:var(--paper2);position:relative}
 .bf{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transition:width .25s ease}
@@ -103,7 +104,7 @@ background:rgba(244,241,232,.93);backdrop-filter:blur(6px);border-bottom:1px sol
 .bar-row:hover .bl{color:var(--acc)}
 .bar-row.on .bf{background:var(--acc)}
 .bar-row.on .bl{color:var(--ink);font-weight:600}
-.funnel .bar-row{cursor:default;--lw:152px}
+.funnel .bar-row{cursor:default;--lw:158px}
 .funnel .bf{background:var(--acc)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px;color:var(--ink2);margin-top:8px}
 .lgd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
@@ -116,7 +117,7 @@ background:rgba(244,241,232,.93);backdrop-filter:blur(6px);border-bottom:1px sol
 .kpi{position:relative;padding:12px 12px 10px;border-left:1px solid var(--rule);cursor:pointer}
 .kpi:first-child{border-left:0}
 .kpi b{display:block;font:600 26px/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.kpi span{display:block;margin-top:6px;font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.kpi span{display:block;margin-top:6px;font:600 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
 .kpi:hover{background:var(--paper2)}
 .kpi.on{background:var(--ink)}
 .kpi.on b{color:var(--paper)}
@@ -144,8 +145,8 @@ background:rgba(244,241,232,.93);backdrop-filter:blur(6px);border-bottom:1px sol
 input[type=text],input[type=number],select{font:12px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule2);border-radius:0;padding:4px 2px;width:100%}
 input[type=text]:focus,input[type=number]:focus,select:focus{outline:none;border-bottom-color:var(--acc)}
 input[type=number]{width:100%;font-family:var(--mono);font-variant-numeric:tabular-nums}
-.rng{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;margin:4px 0}
-.rng .rl{font-size:11px;color:var(--ink2);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.rng{display:grid;grid-template-columns:118px minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;margin:5px 0}
+.rng .rl{font-size:11px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:center;gap:4px;line-height:1.2}
 .tg{font:600 9px/1 var(--sans);letter-spacing:.06em;color:var(--acc);border:1px solid var(--acc2);background:var(--acc2);padding:2px 3px}
 .tog{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink2);cursor:pointer;margin:3px 0}
 .tog input{accent-color:var(--acc);margin:0;width:13px;height:13px}
@@ -184,11 +185,12 @@ input[type=number]{width:100%;font-family:var(--mono);font-variant-numeric:tabul
 .mnav{display:flex;gap:6px;flex-wrap:wrap}
 .mbox img{display:block;width:100%;background:#111;border:1px solid var(--rule)}
 .mnote{font-size:11px;color:var(--mut);margin:8px 0 0}
-.mgates{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:4px}
+.mgates{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.mg-cap{font-size:11px;color:var(--mut);margin-right:4px}
 .mcols{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:30px;margin-top:18px}
 table{width:100%;border-collapse:collapse;font-size:12px}
 tr{border-bottom:1px solid var(--rule)}
-th{width:148px;text-align:left;font-weight:500;color:var(--mut);padding:5px 12px 5px 0;vertical-align:top;white-space:nowrap}
+th{width:172px;text-align:left;font-weight:500;color:var(--mut);padding:5px 12px 5px 0;vertical-align:top;white-space:nowrap}
 td{padding:5px 0;font-variant-numeric:tabular-nums;word-break:break-word}
 .kv{display:inline-block;margin:0 8px 2px 0;white-space:nowrap}
 .kv i{font-style:normal;color:var(--mut);margin-right:4px}
@@ -229,51 +231,51 @@ td{padding:5px 0;font-variant-numeric:tabular-nums;word-break:break-word}
 <div class="app">
 <aside class="side">
   <h1>筛选</h1>
-  <div class="sub">314 条 · uid 稳定标识 · 只读</div>
-  <div class="fsec"><label for="q">搜索 uid</label><input type="text" id="q" placeholder="20261124T12..."></div>
+  <div class="sub">314 条 · 片段编号稳定 · 只读</div>
+  <div class="fsec"><label for="q">搜索片段编号</label><input type="text" id="q" placeholder="20261124T12..."></div>
   <div class="fsec"><label>训练分层</label><div class="chips" id="f-tier"></div></div>
-  <div class="fsec"><label>预设池</label><div id="presets"></div></div>
+  <div class="fsec"><label>集合与对照池</label><div id="presets"></div></div>
   <div class="fsec"><label>物体类别</label><div class="chips" id="f-object_category"></div></div>
   <div class="fsec"><label>任务完整性</label><div class="chips" id="f-completeness"></div></div>
   <div class="fsec"><label>人工介入</label><div class="chips" id="f-intervention_level"></div></div>
-  <div class="fsec"><label>人入镜（断言）</label><div class="chips" id="f-human_in_loop"></div></div>
+  <div class="fsec"><label>人员入镜（断言）</label><div class="chips" id="f-human_in_loop"></div></div>
   <div class="fsec"><label>开门方式</label><div class="chips" id="f-door_open_method"></div></div>
   <div class="fsec"><label>提取策略</label><div class="chips" id="f-extract_strategy"></div></div>
   <div class="fsec"><label>运动质量</label><div class="chips" id="f-motion_quality_visual"></div></div>
   <div class="fsec"><label>相机</label><div class="chips" id="f-camera_config"></div></div>
-  <div class="fsec"><label>数值簇</label><div class="chips" id="f-cluster"></div></div>
-  <div class="fsec"><label>来源 tag</label><div class="chips" id="f-tag"></div></div>
+  <div class="fsec"><label>运动风格</label><div class="chips" id="f-cluster"></div></div>
+  <div class="fsec"><label>来源批次</label><div class="chips" id="f-tag"></div></div>
   <div class="fsec"><label>数值范围</label><div id="numfilters"></div></div>
   <div class="fsec"><label>结构 / 标签开关</label><div id="flagfilters"></div></div>
-  <div class="fsec"><button class="btn full" id="reset">重置全部筛选</button><button class="btn pri full" id="export">导出当前 uid 列表</button><button class="btn full" id="copyuids">复制 uid</button></div>
+  <div class="fsec"><button class="btn full" id="reset">重置全部筛选</button><button class="btn pri full" id="export">导出片段编号列表</button><button class="btn full" id="copyuids">复制片段编号</button></div>
 </aside>
 
 <div class="col">
   <div class="topbar">
     <span class="tb-n" id="tbCount">314</span><span class="tb-t">/ 314 条</span>
-    <nav class="tb-nav"><a href="#narrative">叙事</a><a href="#sec-dist">分布</a><a href="#sec-rel">关系</a><a href="#sec-gate">闸门</a><a href="#sec-eps">Episodes</a></nav>
+    <nav class="tb-nav"><a href="#narrative">叙事</a><a href="#sec-dist">分布</a><a href="#sec-rel">关系</a><a href="#sec-gate">入选条件</a><a href="#sec-eps">片段</a></nav>
     <button class="btn sm" id="filterToggle">筛选</button>
   </div>
 
   <header class="mast">
     <div class="mast-k">机器人示教数据 · 只读快照</div>
     <h1>特征聚类<br>与精选训练集</h1>
-    <div class="mast-meta"><span>314 episodes</span><span>双相机抽帧</span><span>uid 稳定标识</span><a href="#work">跳过叙事 ↓</a></div>
+    <div class="mast-meta"><span>314 条示教片段</span><span>双相机抽帧总览图</span><span>片段编号稳定</span><a href="#work">跳过叙事 ↓</a></div>
   </header>
 
   <section class="narr" id="narrative">
     <div class="stage" id="stage" data-step="0">
-      <div class="stage-head"><div class="stage-num" id="stageNum">314</div><div class="stage-lab" id="stageLab">条示教 episode</div></div>
+      <div class="stage-head"><div class="stage-num" id="stageNum">314</div><div class="stage-lab" id="stageLab">条示教片段</div></div>
       <div class="stage-grid" id="stageGrid"></div>
       <div class="stage-note" id="stageNote"></div>
     </div>
     <div class="steps">
-      <article class="step" data-step="0"><span class="k">01</span><h3><span id="st0">314</span> 条示教数据</h3><p>一个点 = 一条 episode，按训练分层排列。</p></article>
-      <article class="step" data-step="1"><span class="k">02</span><h3><span id="st1">219</span> 条通过硬闸门</h3><p>G1–G11 全部通过；<span id="st1b">95</span> 条出池。</p></article>
-      <article class="step" data-step="2"><span class="k">03</span><h3>物理介入仅 <span id="st2">9</span> 条</h3><p>旧朴素 flag 记为 189；人入镜 <span id="st2b">86</span> 条属遥操作采集常态，不等于物理介入。</p></article>
-      <article class="step" data-step="3"><span class="k">04</span><h3>纸袋 <span id="st3">130</span> · 绿袋 <span id="st3b">130</span></h3><p>其余 <span id="st3c">54</span> 条为其他塑料 / 其他 / 未记录。</p></article>
-      <article class="step" data-step="4"><span class="k">05</span><h3>T1 <span id="st4">111</span> · T2 <span id="st4b">93</span> · T3 <span id="st4c">15</span></h3><p>T1+T2 共 <span id="st4d">204</span> 条进入训练池，train <span id="st4e">184</span> / val <span id="st4f">20</span>。</p></article>
-      <article class="step" data-step="5"><span class="k">06</span><h3>进入工作区</h3><p>筛选 · 交叉热图 · 相关矩阵 · 散点 · 闸门漏斗 · Episode 网格</p><a class="btn" href="#work">开始筛选 ↓</a></article>
+      <article class="step" data-step="0"><span class="k">01</span><h3><span id="st0">314</span> 条示教片段</h3><p>一个点 = 一条示教片段，按训练分层排列。</p></article>
+      <article class="step" data-step="1"><span class="k">02</span><h3><span id="st1">219</span> 条满足全部入选条件</h3><p><span id="st1g">11</span> 项入选条件全部满足；<span id="st1b">95</span> 条未入选。</p></article>
+      <article class="step" data-step="2"><span class="k">03</span><h3>人工介入仅 <span id="st2">9</span> 条</h3><p>旧版粗略标记记为 189；人员入镜 <span id="st2b">86</span> 条属遥操作采集常态，不等于人工介入。</p></article>
+      <article class="step" data-step="3"><span class="k">04</span><h3>纸质外卖袋 <span id="st3">130</span> 条</h3><p>绿色外卖袋同样 <span id="st3b">130</span> 条；其余 <span id="st3c">54</span> 条为其他塑料袋 / 其他物体 / 未知。</p></article>
+      <article class="step" data-step="4"><span class="k">05</span><h3>精选核心集 <span id="st4">111</span> 条</h3><p>扩展训练集 <span id="st4b">93</span> · 待人工复核 <span id="st4c">15</span> · 未入选 <span id="st4g">95</span>。核心 + 扩展共 <span id="st4d">204</span> 条进入建议训练集，训练子集 <span id="st4e">184</span> / 验证子集 <span id="st4f">20</span>。</p></article>
+      <article class="step" data-step="5"><span class="k">06</span><h3>进入工作区</h3><p>筛选 · 交叉热图 · 相关矩阵 · 散点 · 入选条件漏斗 · 示教片段网格</p><a class="btn" href="#work">开始筛选 ↓</a></article>
     </div>
   </section>
 
@@ -290,10 +292,10 @@ td{padding:5px 0;font-variant-numeric:tabular-nums;word-break:break-word}
       <div class="panel"><div class="p-h">开门方式</div><div id="d-door_open_method"></div></div>
       <div class="panel"><div class="p-h">提取策略</div><div id="d-extract_strategy"></div></div>
       <div class="panel"><div class="p-h">运动质量</div><div id="d-motion_quality_visual"></div></div>
-      <div class="panel"><div class="p-h">数值簇</div><div id="d-cluster"></div></div>
+      <div class="panel"><div class="p-h">运动风格</div><div id="d-cluster"></div></div>
     </div>
 
-    <header class="sec" id="sec-rel"><span class="sec-n">02</span><h2>特征关系</h2><span class="sec-h">点击格子 = 双筛选 · 点击点 = 打开 episode</span></header>
+    <header class="sec" id="sec-rel"><span class="sec-n">02</span><h2>特征关系</h2><span class="sec-h">点击格子 = 双筛选 · 点击点 = 打开片段</span></header>
     <div class="rel">
       <div class="panel">
         <div class="p-h">交叉热图 <select id="hm-x"></select><span class="x">×</span><select id="hm-y"></select></div>
@@ -305,15 +307,15 @@ td{padding:5px 0;font-variant-numeric:tabular-nums;word-break:break-word}
       </div>
     </div>
     <div class="panel rel2">
-      <div class="p-h">散点 <span class="x">X</span><select id="sc-x"></select><span class="x">Y</span><select id="sc-y"></select><span class="x">着色</span><select id="sc-c"></select></div>
+      <div class="p-h">散点 <span class="x">横轴</span><select id="sc-x"></select><span class="x">纵轴</span><select id="sc-y"></select><span class="x">着色</span><select id="sc-c"></select></div>
       <div id="scatter"></div>
       <div class="legend" id="sc-legend"></div>
     </div>
 
-    <header class="sec" id="sec-gate"><span class="sec-n">03</span><h2>筛选闸门漏斗</h2></header>
+    <header class="sec" id="sec-gate"><span class="sec-n">03</span><h2>入选条件漏斗</h2><span class="sec-h">条数 = 未满足该条件的片段数</span></header>
     <div class="panel funnel"><div id="funnel"></div></div>
 
-    <header class="sec" id="sec-eps"><span class="sec-n">04</span><h2>Episode</h2><span class="sec-h" id="count"></span></header>
+    <header class="sec" id="sec-eps"><span class="sec-n">04</span><h2>示教片段</h2><span class="sec-h" id="count"></span></header>
     <div class="grid" id="grid"></div>
     <div class="more-wrap"><button class="btn" id="more">加载更多</button></div>
   </div>
@@ -333,8 +335,11 @@ const EPS=DATA.episodes, META=DATA.meta;
 const byUid={}; EPS.forEach(e=>byUid[e.u]=e);
 const PAGE=48;
 const CATFIELDS=['object_category','completeness','intervention_level','human_in_loop','door_open_method','extract_strategy','motion_quality_visual','camera_config','cluster','tag','tier'];
-const NUMFIELDS=[['dur','时长 s'],['cov','覆盖率'],['mot','motion_ref'],['rg','重抓次数'],['sp','加速度尖峰'],['lp','最长停顿 s'],['ts','时间轴比'],['it','尾部空闲 s']];
-const LABEL={object_category:'物体',completeness:'完整性',intervention_level:'介入',human_in_loop:'人入镜',door_open_method:'开门',extract_strategy:'提取',motion_quality_visual:'运动',camera_config:'相机',cluster:'簇',tag:'tag',tier:'分层',dur:'时长s',cov:'覆盖率',mot:'motion_ref',rg:'重抓',sp:'尖峰',lp:'最长停顿',ts:'时间轴比',it:'尾部空闲'};
+const NUMFIELDS=[['dur','片段时长（秒）'],['cov','动作-画面对齐覆盖率'],['mot','运动速度参考（rad/s）'],['rg','重抓次数'],['sp','急动次数'],['lp','最长中途停顿（秒）'],['ts','画面/动作时长比'],['it','收尾空等（秒）']];
+/* 展示名（glossary）；SHORT 仅用于相关矩阵这类密集轴，完整名在 tooltip */
+const LABEL={object_category:'物体类别',completeness:'任务完整性',intervention_level:'人工介入等级',human_in_loop:'人员入镜',door_open_method:'开门方式',extract_strategy:'提取策略',motion_quality_visual:'运动质量',camera_config:'相机',cluster:'运动风格',tag:'来源批次',tier:'训练分层',
+ dur:'片段时长（秒）',cov:'动作-画面对齐覆盖率',mot:'运动速度参考（rad/s）',rg:'重抓次数',sp:'急动次数',lp:'最长中途停顿（秒）',ts:'画面/动作时长比',it:'收尾空等（秒）'};
+const SHORT={dur:'时长',cov:'覆盖率',mot:'速度',rg:'重抓',sp:'急动',lp:'停顿',ts:'时长比',it:'空等'};
 /* payload stores these three logical fields under short keys */
 const FIELDKEY={intervention_level:'il',extract_strategy:'es',camera_config:'cam'};
 const TIERC={T1:'var(--t1)',T2:'var(--t2)',T3:'var(--t3)',X:'var(--x)'};
@@ -346,53 +351,61 @@ const state={q:'',tier:'all',cat:{},num:{},flags:{},preset:'all',page:1};
 CATFIELDS.forEach(f=>state.cat[f]=new Set());
 let filtered=EPS.slice();
 
-/* ---------- safe display formatting (never leaks undefined/null/None) ---------- */
+/* ---------- 展示文案（glossary）：内部代号只出现在 tooltip / title ---------- */
 const DASH='—';
 const TOK={
- object_category:{paper_takeout_bag:'纸袋',green_takeout_bag:'绿袋',plastic_bag_other:'其他塑料',other:'其他',unknown:'未知'},
- completeness:{complete:'完整',aborted:'中止',partial:'残缺',unclear:'不明确',failed:'失败',unknown:'未知'},
- intervention_level:{none:'无',visible_only:'仅入镜',suspected:'疑似',contact:'接触',takeover:'接管',unknown:'未知'},
- human_in_loop:{true:'是',false:'否',unknown:'未知'},
- door_open_method:{edge_pull:'抠边',pull_handle:'拉把手',none:'无',unknown:'未知'},
- extract_strategy:{lift:'提举',drag:'拖拽',none:'无',unknown:'未记录'},
- motion_quality_visual:{smooth:'流畅',moderate:'中等',hesitant:'迟疑',jerky:'抖动',many_pauses:'多停顿',unknown:'未知'},
- camera_config:{dual:'双相机',wrist_only:'仅腕部',unknown:'未知'},
- cluster:{C0:'C0 慢多尝试',C1:'C1 长多停顿',C2:'C2 短',C3:'C3 尾部空闲',C4:'C4 流畅干净'},
- tier:{T1:'T1 核心',T2:'T2 扩展',T3:'T3 待审',X:'出池'},
+ object_category:{paper_takeout_bag:'纸质外卖袋',green_takeout_bag:'绿色外卖袋',plastic_bag_other:'其他塑料袋',other:'其他物体',unknown:'未知'},
+ completeness:{complete:'完整完成',aborted:'中途放弃',partial:'部分完成',unclear:'无法判定',failed:'失败',unknown:'未知'},
+ intervention_level:{none:'无人工',visible_only:'仅人员入镜',suspected:'疑似触碰',contact:'人手触碰',takeover:'人工接管',unknown:'不确定'},
+ human_in_loop:{true:'有人员入镜',false:'无人员入镜',unknown:'不确定'},
+ human_hand_on_object:{true:'人手触碰物体',false:'未触碰',suspected:'疑似',unknown:'不确定'},
+ door_open_method:{edge_pull:'拉门边',pull_handle:'拉把手',none:'无开门',unknown:'未知'},
+ camera_config:{dual:'双相机',wrist_only:'仅腕部相机',unknown:'未知'},
+ grasp_style:{handle_hook:'勾提手',side_pinch:'侧捏',top_grasp:'顶抓',none:'无抓取',unknown:'未知'},
+ extract_strategy:{lift:'提举取出',drag:'拖拽取出',none:'无',unknown:'未记录'},
+ placement_target:{table:'桌面',none:'无放置',unknown:'未知'},
+ motion_quality_visual:{smooth:'流畅',moderate:'中等',hesitant:'犹豫',jerky:'急动',many_pauses:'多停顿',unknown:'未知'},
+ top_occluded:{none:'无遮挡',minor:'轻微',partial:'部分',significant:'严重',unknown:'未知'},
+ door_stay_open:{true:'是',false:'否',unknown:'未记录'},
+ placement_upright:{true:'是',false:'否',unknown:'未记录'},
  outcome:{goal_reached:'目标达成',operator_abort:'操作员中止'},
- top_occluded:{none:'无',minor:'轻微',partial:'部分',significant:'严重',unknown:'未知'},
- human_hand_on_object:{true:'是',false:'否',suspected:'疑似',unknown:'未知'},
- door_stay_open:{true:'是',false:'否',unknown:'未知'},
- placement_upright:{true:'是',false:'否',unknown:'未知'},
- grasp_style:{handle_hook:'勾把手',side_pinch:'侧捏',top_grasp:'顶抓',none:'无',unknown:'未知'},
- placement_target:{table:'桌面',none:'无',unknown:'未知'},
- color:{white:'白',green:'绿',red:'红',red_white:'红白',brown:'棕',brown_kraft:'牛皮纸棕',kraft_brown:'牛皮纸棕',black:'黑',blue:'蓝',yellow:'黄',unknown:'未知'},
- severity:{info:'提示',warn:'注意',error:'错误'},
- anomaly:{other:'其他',shake:'抖动',miss_grasp:'抓空',occlusion:'遮挡',truncation:'截断',slip:'滑落',retry:'重试',drop:'掉落',collision:'碰撞'}
+ split:{train:'训练子集',val:'验证子集'},
+ cluster:{C0:'慢速·多次重抓型',C1:'长时·多停顿型',C2:'短片段型',C3:'收尾空等型',C4:'流畅·干净型'},
+ tier:{T1:'精选核心集',T2:'扩展训练集',T3:'待人工复核',X:'未入选'},
+ tag:{cab_takeout_A:'外卖柜批次A',cab_takeout_B:'外卖柜批次B',cab_takeout_C_v2:'外卖柜批次C(v2)',cab_green:'绿袋批次',loose:'散放批次',pick_delivery_bag:'取袋批次',pick_place_close:'取放关门批次'},
+ color:{white:'白色',green:'绿色',red:'红色',red_white:'红白',brown:'棕色',brown_kraft:'牛皮纸棕',kraft_brown:'牛皮纸棕',black:'黑色',blue:'蓝色',yellow:'黄色',unknown:'未知'},
+ severity:{info:'提示',warn:'注意',error:'严重'},
+ anomaly:{shake:'急动',retry:'重试',miss_grasp:'抓空',slip:'滑脱',drop:'掉落',collision:'碰撞',occlusion:'遮挡',truncation:'截断',other:'其他'}
 };
-const TOKS={object_category:{paper_takeout_bag:'纸袋',green_takeout_bag:'绿袋',plastic_bag_other:'塑料',other:'其他',unknown:'未知'},
- cluster:{C0:'C0',C1:'C1',C2:'C2',C3:'C3',C4:'C4'},tier:{T1:'T1',T2:'T2',T3:'T3',X:'X'}};
-const GATE={G1_completeness:'G1 完整性',G2_label_mismatch:'G2 标签错位',G3_structure:'G3 结构',G4_timeline:'G4 时间轴',G5_degenerate:'G5 退化',
- G6_intervention:'G6 介入',G7_scene:'G7 场景',G8_object:'G8 物体',G9_strategy:'G9 策略',G10_top_occluded:'G10 顶视角遮挡',G11_low_confidence:'G11 低置信'};
+const CLINFO={C0:'时长38s、开合事件7.1、绿袋为主',C1:'时长46s、急动6.3、空闲段5.2、纸袋为主',C2:'时长27s、含较多失败/中断',C3:'尾部空闲0.43s、结束仍在动比例低',C4:'时长26s、速度参考1.02、急动1.2、几乎全完整'};
+const GATE={G1_completeness:'任务完整完成',G2_label_mismatch:'记录标签与画面一致',G3_structure:'双相机与控制流齐全',G4_timeline:'动作与画面时间对齐',G5_degenerate:'非空、非静止片段',
+ G6_intervention:'无人工触碰或接管',G7_scene:'场景与任务设定匹配',G8_object:'物体类别明确',G9_strategy:'操作策略一致',G10_top_occluded:'顶视角画面可用',G11_low_confidence:'判读置信度足够'};
+const PRESET={pool:'合格候选集',train:'训练子集',val:'验证子集',T1T2:'建议训练集（核心+扩展）',
+ E1_wrist_only:'仅腕部相机 · 相机对照',E2_drag_strategy:'拖拽取出 · 策略对照',E3_failure_recovery:'失败/中断 · 恢复训练',E4_timeline_repair:'时间轴待修复',
+ E5_scene_variant:'场景变体（无柜/桌面）',E6_label_fix:'标签待校正',E7_physical_intervention:'人工介入 · 污染对照',E8_no_ik:'缺控制流',
+ H_none:'无人入镜组',H_visible:'有人入镜组（遥操作常态）'};
+const TIERCODE={T1:'T1 / T1_core',T2:'T2 / T2_extended',T3:'T3 / T3_review',X:'X / excluded',pool:'pool',train:'train',val:'val',all:'全部'};
+const NULLLAB={lp:'无中途停顿'};
 function num(v){if(typeof v!=='number'||!isFinite(v))return DASH;return Number.isInteger(v)?String(v):String(+v.toFixed(4));}
-function fmt(v,f,short){
-  if(v===null||v===undefined)return DASH;
-  if(typeof v==='boolean')return v?'是':'否';
+function fmt(v,f){
+  if(v===null||v===undefined)return (f&&NULLLAB[f])||DASH;
+  if(typeof v==='boolean'){const m=f&&TOK[f];if(m&&m[String(v)]!==undefined)return m[String(v)];return v?'是':'否';}
   if(typeof v==='number')return num(v);
-  if(Array.isArray(v)){const p=v.map(x=>fmt(x,f,short)).filter(x=>x!==DASH);return p.length?p.join(' – '):DASH;}
+  if(Array.isArray(v)){const p=v.map(x=>fmt(x,f)).filter(x=>x!==DASH&&x!==NULLLAB[f]);return p.length?p.join(' – '):((f&&NULLLAB[f])||DASH);}
   if(typeof v==='object')return DASH;
   const s=String(v).trim();
   if(s===''||s==='None'||s==='null'||s==='undefined'||s==='NaN')return DASH;
   if(f==='cluster'&&(s==='C-1'||s==='C-undefined'||s==='Cnull'))return DASH;
-  const m=short?(TOKS[f]||TOK[f]):TOK[f];
+  const m=f&&TOK[f];
   if(m&&m[s]!==undefined)return m[s];
   if(s==='unknown')return '未知';
   return s;
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function jn(parts){return parts.map(p=>esc(p)).join(' / ');}
+function tip(f,k){return f==='cluster'?(k+(CLINFO[k]?' · '+CLINFO[k]:'')):k;}
 
-/* ---------- filter logic (unchanged) ---------- */
+/* ---------- 筛选逻辑（未改动） ---------- */
 function val(e,f){
   if(f==='tier')return e.tier;
   if(f==='cluster')return 'C'+e.cl;
@@ -426,37 +439,39 @@ function pearson(a,b){const n=a.length;if(n<3)return 0;const ma=a.reduce((x,y)=>
 function tierCounts(){const t={T1:0,T2:0,T3:0,X:0};EPS.forEach(e=>t[e.tier]++);return t;}
 function renderKPIs(){
   const t=tierCounts();
-  const items=[['all','全部',EPS.length],['T1','T1 核心',t.T1],['T2','T2 扩展',t.T2],['T3','T3 待审',t.T3],['X','出池',t.X],['pool','通过闸门',META.n_pool],['train','train',META.split.train],['val','val',META.split.val]];
+  const items=[['all','全部',EPS.length],['T1','精选核心集',t.T1],['T2','扩展训练集',t.T2],['T3','待人工复核',t.T3],['X','未入选',t.X],['pool','合格候选集',META.n_pool],['train','训练子集',META.split.train],['val','验证子集',META.split.val]];
   document.getElementById('kpis').innerHTML=items.map(([k,l,n])=>{
     const on=(k==='pool'||k==='train'||k==='val')?state.preset===k:(k==='all'?(state.tier==='all'&&state.preset==='all'):state.tier===k);
-    return `<div class="kpi ${on?'on':''}" data-k="${k}"><b style="color:${k==='all'||k==='pool'||k==='train'||k==='val'?'var(--ink)':TIERC[k]}">${n}</b><span>${l}</span></div>`;}).join('');
+    return `<div class="kpi ${on?'on':''}" data-k="${k}" title="${esc(TIERCODE[k]||k)}"><b style="color:${k==='all'||k==='pool'||k==='train'||k==='val'?'var(--ink)':TIERC[k]}">${n}</b><span>${l}</span></div>`;}).join('');
   document.querySelectorAll('.kpi').forEach(el=>el.onclick=()=>{const k=el.dataset.k;
     if(k==='pool'){state.tier='all';state.preset='pool';}
     else if(k==='train'||k==='val'){state.tier='all';state.preset=k;}
     else{state.tier=k;state.preset='all';}
     syncPresets();apply();});
   document.getElementById('funnelnote').innerHTML=
-    `<span>${EPS.length} <span class="sep">→</span> 闸门 <b>${META.n_pool}</b> <span class="sep">→</span> T1 <b>${t.T1}</b> / T2 <b>${t.T2}</b> / T3 <b>${t.T3}</b> <span class="sep">·</span> 出池 <b class="acc">${t.X}</b></span>`+
-    `<span>物理介入 <b class="acc">${META.n_phys}</b>（旧朴素 flag 记为 189）</span>`+
+    `<span>${EPS.length} <span class="sep">→</span> 合格候选集 <b>${META.n_pool}</b> <span class="sep">→</span> 精选核心集 <b>${t.T1}</b> / 扩展训练集 <b>${t.T2}</b> / 待人工复核 <b>${t.T3}</b> <span class="sep">·</span> 未入选 <b class="acc">${t.X}</b></span>`+
+    `<span>人工介入 <b class="acc">${META.n_phys}</b>（旧版粗略标记记为 189）</span>`+
     `<span>当前筛选 <b>${filtered.length}</b></span>`;
   const tb=document.getElementById('tbCount');if(tb)tb.textContent=filtered.length;
 }
 
-/* ---------- sidebar ---------- */
+/* ---------- 侧栏 ---------- */
 function renderChips(){
   CATFIELDS.forEach(f=>{
     const el=document.getElementById('f-'+f);if(!el)return;
     const c=counts(f);const keys=Object.keys(c).sort((a,b)=>c[b]-c[a]);
-    el.innerHTML=keys.map(k=>`<span class="chip ${state.cat[f].has(k)?'on':''}" data-f="${f}" data-k="${esc(k)}" title="${esc(k)}">${esc(fmt(k,f))}<i>${c[k]}</i></span>`).join('');
+    el.innerHTML=keys.map(k=>`<span class="chip ${state.cat[f].has(k)?'on':''}" data-f="${f}" data-k="${esc(k)}" title="${esc(tip(f,k))}">${esc(fmt(k,f))}<i>${c[k]}</i></span>`).join('');
     el.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{const s=state.cat[ch.dataset.f];const k=ch.dataset.k;s.has(k)?s.delete(k):s.add(k);apply();});
   });
   const tc=tierCounts();
-  document.getElementById('f-tier').innerHTML=['all','T1','T2','T3','X'].map(k=>`<span class="chip ${state.tier===k?'on':''}" data-k="${k}">${k==='all'?'全部':fmt(k,'tier',true)}<i>${k==='all'?EPS.length:tc[k]}</i></span>`).join('');
+  document.getElementById('f-tier').innerHTML=['all','T1','T2','T3','X'].map(k=>`<span class="chip ${state.tier===k?'on':''}" data-k="${k}" title="${esc(TIERCODE[k]||k)}">${k==='all'?'全部':fmt(k,'tier')}<i>${k==='all'?EPS.length:tc[k]}</i></span>`).join('');
   document.querySelectorAll('#f-tier .chip').forEach(ch=>ch.onclick=()=>{state.tier=ch.dataset.k;state.preset='all';syncPresets();apply();});
 }
 function syncPresets(){
-  const ps=[['all','全部'],['pool','闸门池'+META.n_pool],['train','train'+META.split.train],['val','val'+META.split.val],['T1T2','T1+T2 '+(META.presets.T1T2?META.presets.T1T2.length:'')]].concat(Object.keys(META.presets).filter(k=>k.startsWith('E')||k.startsWith('H')).map(k=>[k,k+' '+META.presets[k].length]));
-  document.getElementById('presets').innerHTML=ps.map(([k,l])=>`<span class="pill ${state.preset===k?'on':''}" data-k="${k}">${esc(l)}</span>`).join('');
+  const n=k=>META.presets[k]?META.presets[k].length:'';
+  const ps=[['all','全部'],['pool',PRESET.pool+' '+META.n_pool],['train',PRESET.train+' '+META.split.train],['val',PRESET.val+' '+META.split.val],['T1T2',PRESET.T1T2+' '+n('T1T2')]]
+    .concat(Object.keys(META.presets).filter(k=>k.startsWith('E')||k.startsWith('H')).map(k=>[k,(PRESET[k]||k)+' '+n(k)]));
+  document.getElementById('presets').innerHTML=ps.map(([k,l])=>`<span class="pill ${state.preset===k?'on':''}" data-k="${k}" title="${esc(k)}">${esc(l)}</span>`).join('');
   document.querySelectorAll('#presets .pill').forEach(p=>p.onclick=()=>{state.preset=p.dataset.k;if(['train','val','pool','T1T2'].includes(p.dataset.k))state.tier='all';apply();});
 }
 function renderNumFilters(){
@@ -464,12 +479,12 @@ function renderNumFilters(){
     const tag=f==='lp'?'<span class="tg" title="数据中为 [起,止] 区间，非标量">区间</span>':'';
     return `<div class="rng"><span class="rl">${l}${tag}</span><input type="number" step="any" data-f="${f}" data-i="0" value="${r[0]==null?'':r[0]}" placeholder="min"><input type="number" step="any" data-f="${f}" data-i="1" value="${r[1]==null?'':r[1]}" placeholder="max"></div>`;}).join('');
   document.querySelectorAll('#numfilters input').forEach(inp=>inp.onchange=()=>{const f=inp.dataset.f,i=+inp.dataset.i;const r=state.num[f]||[null,null];r[i]=inp.value===''?null:+inp.value;state.num[f]=r;apply();});
-  const FL=[['td','时间轴失配'],['partial','结构残缺'],['ml','标签错位'],['nr','needs_refine'],['noik','缺 IK'],['wrist','仅 wrist'],['drag','drag 策略'],['phys','物理介入']];
+  const FL=[['td','时间轴失配'],['partial','结构残缺'],['ml','标签错位'],['nr','需细查'],['noik','缺控制流'],['wrist','仅腕部相机'],['drag','拖拽策略'],['phys','人工介入']];
   document.getElementById('flagfilters').innerHTML=FL.map(([k,l])=>`<label class="tog"><input type="checkbox" data-k="${k}" ${state.flags[k]?'checked':''}>${l}</label>`).join('');
   document.querySelectorAll('#flagfilters input').forEach(inp=>inp.onchange=()=>{state.flags[inp.dataset.k]=inp.checked;apply();});
 }
 
-/* ---------- distribution ---------- */
+/* ---------- 分布 ---------- */
 function toggleBar(field,k){
   if(field==='tier'){state.tier=state.tier===k?'all':k;state.preset='all';state.cat.tier=new Set();syncPresets();apply();return;}
   const s=state.cat[field];s.has(k)?s.delete(k):s.add(k);apply();
@@ -477,7 +492,7 @@ function toggleBar(field,k){
 function bars(el,c,field){
   const keys=Object.keys(c).sort((a,b)=>c[b]-c[a]);const mx=Math.max(1,...keys.map(k=>c[k]));
   const on=k=>field==='tier'?state.tier===k:(field&&state.cat[field].has(k));
-  el.innerHTML=keys.map(k=>`<div class="bar-row ${on(k)?'on':''}" data-k="${esc(k)}" title="${esc(k)}"><span class="bl">${esc(fmt(k,field))}</span><span class="bt"><span class="bf" style="width:${(c[k]/mx*100).toFixed(2)}%"></span></span><span class="bn">${c[k]}</span></div>`).join('');
+  el.innerHTML=keys.map(k=>`<div class="bar-row ${on(k)?'on':''}" data-k="${esc(k)}" title="${esc(tip(field,k))}"><span class="bl">${esc(fmt(k,field))}</span><span class="bt"><span class="bf" style="width:${(c[k]/mx*100).toFixed(2)}%"></span></span><span class="bn">${c[k]}</span></div>`).join('');
   if(field)el.querySelectorAll('.bar-row').forEach(r=>r.onclick=()=>toggleBar(field,r.dataset.k));
 }
 function renderDist(){
@@ -486,7 +501,7 @@ function renderDist(){
   });
 }
 
-/* ---------- heatmap / corr / scatter ---------- */
+/* ---------- 热图 / 相关矩阵 / 散点 ---------- */
 function heatColor(v,mx){if(!v)return 'var(--paper2)';const t=Math.pow(v/mx,.55);return `rgba(21,21,21,${(.1+.9*t).toFixed(3)})`;}
 function renderHeatmap(){
   const xf=document.getElementById('hm-x').value,yf=document.getElementById('hm-y').value;
@@ -509,7 +524,7 @@ function renderCorr(){
   const fs=NUMFIELDS.map(n=>n[0]);
   const cw=52,lw=64,W=lw+cw*fs.length+8,H=30+cw*fs.length+8;
   let s=`<svg viewBox="0 0 ${W} ${H}">`;
-  fs.forEach((f,i)=>{s+=`<text class="ax" x="${lw+i*cw+cw/2}" y="18" text-anchor="middle">${LABEL[f]}</text><text class="ax" x="${lw-4}" y="${34+i*cw}" text-anchor="end">${LABEL[f]}</text>`;});
+  fs.forEach((f,i)=>{s+=`<text class="ax" x="${lw+i*cw+cw/2}" y="18" text-anchor="middle">${SHORT[f]}</text><text class="ax" x="${lw-4}" y="${34+i*cw}" text-anchor="end">${SHORT[f]}</text>`;});
   for(let i=0;i<fs.length;i++)for(let j=0;j<fs.length;j++){
     const pr=filtered.filter(e=>typeof e[fs[i]]==='number'&&typeof e[fs[j]]==='number');
     const r=pearson(pr.map(e=>e[fs[i]]),pr.map(e=>e[fs[j]]));
@@ -547,18 +562,18 @@ function renderScatter(){
   el.innerHTML=s;
   el.querySelectorAll('circle').forEach(c=>c.onclick=()=>openModal(c.dataset.u));
   const groups={};pts.forEach(p=>{const k=cf==='cluster'?'C'+p.cl:String(val(p,cf));groups[k]=colorOf(p,cf);});
-  lg.innerHTML=Object.keys(groups).map(k=>`<span><span class="lgd" style="background:${groups[k]}"></span>${esc(fmt(k,cf))}</span>`).join('');
+  lg.innerHTML=Object.keys(groups).map(k=>`<span title="${esc(tip(cf,k))}"><span class="lgd" style="background:${groups[k]}"></span>${esc(fmt(k,cf))}</span>`).join('');
 }
 
-/* ---------- gate funnel ---------- */
+/* ---------- 入选条件漏斗 ---------- */
 function renderFunnel(){
   const g=META.gate_failures;const keys=Object.keys(g).sort((a,b)=>g[b]-g[a]);const mx=Math.max(1,...keys.map(k=>g[k]));
   let s=keys.map(k=>`<div class="bar-row" title="${esc(k)}"><span class="bl">${esc(GATE[k]||k)}</span><span class="bt"><span class="bf" style="width:${(g[k]/mx*100).toFixed(2)}%"></span></span><span class="bn">${g[k]}</span></div>`).join('');
-  s+=`<div class="empty">闸门失败可重叠；通过全部 G1–G11 = ${META.n_pool}，出池 ${META.n_excluded}。</div>`;
+  s+=`<div class="empty">未满足条数可重叠；全部入选条件满足 = ${META.n_pool}，未入选 ${META.n_excluded}。</div>`;
   document.getElementById('funnel').innerHTML=s;
 }
 
-/* ---------- episode grid ---------- */
+/* ---------- 示教片段网格 ---------- */
 let io=null;
 function renderGrid(){
   const list=filtered.slice(0,state.page*PAGE);
@@ -566,15 +581,15 @@ function renderGrid(){
   document.getElementById('more').style.display=list.length<filtered.length?'':'none';
   const g=document.getElementById('grid');
   g.innerHTML=list.map(e=>{
-    const b=[`<span class="bg ${e.tier.toLowerCase()}">${esc(fmt(e.tier,'tier',true))}</span>`,`<span class="bg">${esc(fmt(e.object_category,'object_category',true))}</span>`,`<span class="bg">${esc(fmt('C'+e.cl,'cluster',true))}</span>`];
-    const il=fmt(e.il,'intervention_level');
-    if(e.il!=='none'&&e.il!=='visible_only')b.push(`<span class="bg bad">${esc(il)}</span>`);
-    else if(e.il==='visible_only')b.push(`<span class="bg">人入镜</span>`);
-    if(e.td)b.push('<span class="bg bad">时间轴</span>');
+    const b=[`<span class="bg ${e.tier.toLowerCase()}" title="${esc(TIERCODE[e.tier]||e.tier)}">${esc(fmt(e.tier,'tier'))}</span>`,
+      `<span class="bg" title="${esc(e.object_category)}">${esc(fmt(e.object_category,'object_category'))}</span>`,
+      `<span class="bg" title="${esc(tip('cluster','C'+e.cl))}">${esc(fmt('C'+e.cl,'cluster'))}</span>`];
+    if(e.il!=='none')b.push(`<span class="bg ${['suspected','contact','takeover'].includes(e.il)?'bad':''}" title="${esc(e.il)}">${esc(fmt(e.il,'intervention_level'))}</span>`);
+    if(e.td)b.push('<span class="bg bad">时间轴失配</span>');
     if(e.ml===false)b.push('<span class="bg bad">标签错位</span>');
-    if(e.p)b.push('<span class="bg">残缺</span>');
+    if(e.p)b.push('<span class="bg">结构残缺</span>');
     if(e.completeness!=='complete')b.push(`<span class="bg bad">${esc(fmt(e.completeness,'completeness'))}</span>`);
-    return `<div class="card" data-u="${e.u}"><span class="th" data-src="${e.u}"></span><div class="uid">${e.u}</div><div class="badges">${b.join('')}</div><div class="meta">${num(e.dur)}s · cov ${num(e.cov)} · ${esc(fmt(e.door_open_method,'door_open_method'))} · 重抓 ${fmt(e.rg)}</div></div>`;
+    return `<div class="card" data-u="${e.u}"><span class="th" data-src="${e.u}"></span><div class="uid" title="片段编号（录制时间戳）">${e.u}</div><div class="badges">${b.join('')}</div><div class="meta">时长 ${num(e.dur)} 秒 · 覆盖率 ${num(e.cov)} · ${esc(fmt(e.door_open_method,'door_open_method'))} · 重抓 ${fmt(e.rg,'rg')}</div></div>`;
   }).join('');
   if(io)io.disconnect();
   io=new IntersectionObserver(en=>{en.forEach(x=>{if(x.isIntersecting){const u=x.target.dataset.src;if(IMGS[u])x.target.style.backgroundImage=`url(data:image/webp;base64,${IMGS[u]})`;io.unobserve(x.target);}});},{rootMargin:'200px'});
@@ -582,7 +597,7 @@ function renderGrid(){
   g.querySelectorAll('.card').forEach(c=>c.onclick=()=>openModal(c.dataset.u));
 }
 
-/* ---------- modal ---------- */
+/* ---------- 弹窗 ---------- */
 function openModal(u){
   const e=byUid[u];if(!e)return;
   const idx=filtered.findIndex(x=>x.u===u);
@@ -592,39 +607,44 @@ function openModal(u){
     const sev=['error','warn','info'].includes(a.sev)?a.sev:'info';
     return `<div class="ano ${sev}"><b>${esc(fmt(a.type,'anomaly'))}</b>${tm}<span class="sv">${esc(fmt(a.sev,'severity'))}</span><p>${esc(fmt(a.desc))}</p></div>`;
   }).join('')||'<div class="empty">无</div>';
-  const fg=e.fg&&e.fg.length?e.fg.map(g=>`<span class="bg bad">${esc(GATE[g]||g)}</span>`).join(''):'<span class="bg ok">通过全部闸门</span>';
-  const cl=(typeof e.cl==='number'&&e.cl>=0)?fmt('C'+e.cl,'cluster'):DASH;
+  const fg=e.fg&&e.fg.length
+    ?`<span class="mg-cap">未满足的入选条件</span>`+e.fg.map(g=>`<span class="bg bad" title="${esc(g)}">${esc(GATE[g]||g)}</span>`).join('')
+    :'<span class="bg ok">满足全部入选条件</span>';
+  const clKey=typeof e.cl==='number'&&e.cl>=0?'C'+e.cl:'';
+  const cl=clKey?fmt(clKey,'cluster'):DASH;
+  const clInfo=clKey&&CLINFO[clKey]?` <span class="mut">（${esc(CLINFO[clKey])}）</span>`:'';
   const rg=(e.rule_group&&typeof e.rule_group==='object'&&Object.keys(e.rule_group).length)
     ?Object.keys(e.rule_group).map(k=>`<span class="kv"><i>${esc(LABEL[k]||k)}</i>${esc(fmt(e.rule_group[k],k))}</span>`).join(''):esc(DASH);
   const obj=[fmt(e.object_category,'object_category')];
   const col=fmt(sem.color,'color'),br=fmt(sem.brand);
   if(col!==DASH)obj.push(col);if(br!==DASH)obj.push(br);
   const rows=[
-    ['uid',esc(e.u)],
-    ['来源 tag / dir',jn([fmt(e.tag),fmt(e.dir)])],
-    ['分层 / 划分',jn([fmt(e.tier,'tier'),fmt(e.split)])],
-    ['数值簇',esc(cl)],
-    ['规则组',rg],
+    ['片段编号',esc(e.u)],
+    ['来源批次',esc(fmt(e.tag,'tag'))],
+    ['采集目录（原始）',`<span class="mut">${esc(fmt(e.dir))}</span>`],
+    ['训练分层 / 子集',jn([fmt(e.tier,'tier'),fmt(e.split,'split')])],
+    ['运动风格',esc(cl)+clInfo],
+    ['特征组合',rg],
     ['物体',esc(obj.join(' · '))],
-    ['完整性',esc(fmt(e.completeness,'completeness'))],
-    ['outcome_label',esc(fmt(e.outcome,'outcome'))+(e.ml===false?' <span class="warn">⚠ 标签错位</span>':'')],
-    ['相机 / IK / 残缺',jn([fmt(e.cam,'camera_config'),fmt(e.ik),fmt(e.p)])],
-    ['时间轴比 / 失配',jn([num(e.ts),fmt(e.td)])],
-    ['覆盖率',esc(num(e.cov))],
-    ['时长 s / 帧数',jn([num(e.dur),num(e.nf)])],
-    ['motion_ref',esc(num(e.mot))],
-    ['尖峰数',esc(num(e.sp))],
-    ['最长停顿 s',esc(fmt(e.lp))],
-    ['尾部空闲 s',esc(num(e.it))],
+    ['任务完整性',esc(fmt(e.completeness,'completeness'))],
+    ['结果标注',esc(fmt(e.outcome,'outcome'))+(e.ml===false?' <span class="warn">⚠ 标签错位</span>':'')],
+    ['相机 / 控制流 / 结构残缺',jn([fmt(e.cam,'camera_config'),fmt(e.ik),fmt(e.p)])],
+    ['画面/动作时长比 / 时间轴失配',jn([num(e.ts),fmt(e.td)])],
+    ['动作-画面对齐覆盖率',esc(num(e.cov))],
+    ['片段时长（秒）/ 帧数',jn([num(e.dur),num(e.nf)])],
+    ['运动速度参考（rad/s）',esc(num(e.mot))],
+    ['急动次数',esc(num(e.sp))],
+    ['最长中途停顿（秒）',esc(fmt(e.lp,'lp'))],
+    ['收尾空等（秒）',esc(num(e.it))],
     ['开门 / 抓取 / 提取 / 放置',jn([fmt(e.door_open_method,'door_open_method'),fmt(e.grasp_style,'grasp_style'),fmt(e.es,'extract_strategy'),fmt(e.placement_target,'placement_target')])],
-    ['重抓次数',esc(fmt(e.rg))],
+    ['重抓次数',esc(fmt(e.rg,'rg'))],
     ['运动质量',esc(fmt(e.motion_quality_visual,'motion_quality_visual'))],
-    ['介入等级',esc(fmt(e.il,'intervention_level'))],
-    ['人入镜（断言）',esc(fmt(e.hv,'human_in_loop'))],
-    ['人手接触物',esc(fmt(e.hh,'human_hand_on_object'))],
-    ['top 遮挡',esc(fmt(e.to,'top_occluded'))],
+    ['人工介入等级',esc(fmt(e.il,'intervention_level'))],
+    ['人员入镜（断言）',esc(fmt(e.hv,'human_in_loop'))],
+    ['人手触碰物体',esc(fmt(e.hh,'human_hand_on_object'))],
+    ['顶视角遮挡',esc(fmt(e.to,'top_occluded'))],
     ['门留开 / 放置直立',jn([fmt(e.dso,'door_stay_open'),fmt(e.pu,'placement_upright')])],
-    ['语义置信 / needs_refine',jn([num(e.cf),fmt(e.nr)])]
+    ['判读置信度 / 需细查',jn([num(e.cf),fmt(e.nr)])]
   ];
   const tbl=rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${v}</td></tr>`).join('');
   document.getElementById('mbox').innerHTML=`
@@ -632,8 +652,8 @@ function openModal(u){
       <div><div class="muid">${e.u}</div><div class="mpos" style="margin-top:6px">${esc(fmt(e.tier,'tier'))} · ${idx+1} / ${filtered.length}</div></div>
       <div class="mnav"><button class="btn sm" id="mprev">← 上一条</button><button class="btn sm" id="mnext">下一条 →</button><button class="btn sm" id="mclose">关闭 ✕</button></div>
     </div>
-    <img src="data:image/webp;base64,${IMGS[u]||''}" alt="抽帧拼图">
-    <div class="mnote">抽帧拼图：top + wrist 双行 · 12 帧 · 时间戳为原始视频时刻（与数值段可能不同，见时间轴比）</div>
+    <img src="data:image/webp;base64,${IMGS[u]||''}" alt="抽帧总览图">
+    <div class="mnote">抽帧总览图：顶部视角 + 腕部视角双行 · 12 帧 · 时间戳为原始视频时刻（与数值段可能不同，见画面/动作时长比）</div>
     <div class="mgates">${fg}</div>
     <div class="mcols">
       <div><table>${tbl}</table></div>
@@ -664,7 +684,7 @@ function exportUids(){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='selected_episodes_'+filtered.length+'.json';a.click();toast('已导出 '+filtered.length+' 条');
 }
 
-/* ---------- scrollytelling stage ---------- */
+/* ---------- scrollytelling 舞台 ---------- */
 const SG_COLS=26,SG_PITCH=14,SG_R=4.2;
 const TIERORD={T1:0,T2:1,T3:2,X:3};
 const STAGE_ORDER=EPS.slice().sort((a,b)=>(TIERORD[a.tier]-TIERORD[b.tier])||(a.u<b.u?-1:1));
@@ -728,20 +748,21 @@ function buildStage(){
   sgSvg=document.getElementById('stageSvg');
   const t=tierCounts(),oc=counts('object_category');
   const nVis=EPS.filter(e=>e.hv===true).length;
+  const nGates=Object.keys(META.gate_failures||{}).length;
   const physIdx=[];STAGE_ORDER.forEach((e,i)=>{if(['contact','takeover','suspected'].includes(e.il))physIdx.push(i);});
   const nOther=EPS.length-(oc.paper_takeout_bag||0)-(oc.green_takeout_bag||0);
   const nT12=(META.presets.T1T2?META.presets.T1T2.length:(t.T1+t.T2));
   const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
-  set('st0',EPS.length);set('st1',META.n_pool);set('st1b',META.n_excluded);set('st2',META.n_phys);set('st2b',nVis);
+  set('st0',EPS.length);set('st1',META.n_pool);set('st1g',nGates);set('st1b',META.n_excluded);set('st2',META.n_phys);set('st2b',nVis);
   set('st3',oc.paper_takeout_bag||0);set('st3b',oc.green_takeout_bag||0);set('st3c',nOther);
-  set('st4',t.T1);set('st4b',t.T2);set('st4c',t.T3);set('st4d',nT12);set('st4e',META.split.train);set('st4f',META.split.val);
-  const cmp=(l,n,cls)=>`<div class="cmp${cls?' '+cls:''}"><span>${l}</span><span class="cb"><span class="cf" style="width:${(n/189*100).toFixed(1)}%"></span></span><span class="cn">${n}</span></div>`;
-  STEPDEF[0]={n:()=>EPS.length,lab:'条示教 episode',vb:()=>SG_FULL};
-  STEPDEF[1]={n:()=>META.n_pool,lab:'条通过硬闸门 G1–G11',vb:()=>[SG_W*.02,SG_H*.02,SG_W*.96,SG_H*.96]};
-  STEPDEF[2]={n:()=>META.n_phys,lab:'条真正物理介入',vb:()=>focusBox(physIdx),
-    note:()=>cmp('旧朴素 flag',189)+cmp('断言级重解析',META.n_phys,'acc')+cmp('人入镜（断言）',nVis)};
-  STEPDEF[3]={n:()=>oc.paper_takeout_bag||0,lab:'条纸袋 · '+(oc.green_takeout_bag||0)+' 条绿袋',vb:()=>SG_FULL};
-  STEPDEF[4]={n:()=>t.T1,lab:'条 T1 核心精选',vb:()=>SG_FULL};
+  set('st4',t.T1);set('st4b',t.T2);set('st4c',t.T3);set('st4g',t.X);set('st4d',nT12);set('st4e',META.split.train);set('st4f',META.split.val);
+  const cmp=(l,n,cls,t)=>`<div class="cmp${cls?' '+cls:''}"${t?` title="${esc(t)}"`:''}><span>${l}</span><span class="cb"><span class="cf" style="width:${(n/189*100).toFixed(1)}%"></span></span><span class="cn">${n}</span></div>`;
+  STEPDEF[0]={n:()=>EPS.length,lab:'条示教片段',vb:()=>SG_FULL};
+  STEPDEF[1]={n:()=>META.n_pool,lab:'条满足全部入选条件',vb:()=>[SG_W*.02,SG_H*.02,SG_W*.96,SG_H*.96]};
+  STEPDEF[2]={n:()=>META.n_phys,lab:'条人工介入',vb:()=>focusBox(physIdx),
+    note:()=>cmp('旧版粗略标记',189,'','旧朴素 flag 记为 189')+cmp('按断言重解析',META.n_phys,'acc')+cmp('人员入镜',nVis)};
+  STEPDEF[3]={n:()=>oc.paper_takeout_bag||0,lab:'条纸质外卖袋 · '+(oc.green_takeout_bag||0)+' 条绿色外卖袋',vb:()=>SG_FULL};
+  STEPDEF[4]={n:()=>t.T1,lab:'条精选核心集',vb:()=>SG_FULL};
   STEPDEF[5]={n:()=>filtered.length,lab:'条当前筛选',vb:()=>SG_FULL};
   const steps=document.querySelectorAll('.step');
   if(typeof IntersectionObserver==='function'&&steps.length){
@@ -768,7 +789,7 @@ function init(){
   document.getElementById('q').oninput=e=>{state.q=e.target.value;apply();};
   document.getElementById('reset').onclick=()=>{state.q='';state.tier='all';state.preset='all';state.num={};state.flags={};CATFIELDS.forEach(f=>state.cat[f]=new Set());document.getElementById('q').value='';renderNumFilters();apply();};
   document.getElementById('export').onclick=exportUids;
-  document.getElementById('copyuids').onclick=()=>{navigator.clipboard.writeText(filtered.map(e=>e.u).join('\n')).then(()=>toast('已复制 '+filtered.length+' 个 uid'));};
+  document.getElementById('copyuids').onclick=()=>{navigator.clipboard.writeText(filtered.map(e=>e.u).join('\n')).then(()=>toast('已复制 '+filtered.length+' 个片段编号'));};
   document.getElementById('more').onclick=()=>{state.page++;renderGrid();};
   const ft=document.getElementById('filterToggle');
   if(ft)ft.onclick=()=>{const b=document.body;if(b&&b.classList)b.classList.toggle('side-open');};

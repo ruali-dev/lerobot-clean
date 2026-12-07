@@ -75,6 +75,7 @@ SKILL.md            instructions for a Coding Agent to run the whole workflow
 config/             tags.example.json (copy to tags.json for your dataset)
 examples/           one frame sheet + its Agent analysis + numeric metrics
 docs/development.md architecture, data contracts, extending to other backends
+docs/display_glossary.md  unified natural-Chinese display wording (reader-facing)
 third_party/        licenses of consulted reference projects
 ```
 
