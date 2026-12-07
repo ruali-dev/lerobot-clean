@@ -11,7 +11,7 @@ the frame sheet.
 - **object** green takeout bag (三餐知味), 1 count
 - **task** open the cabinet door, take the green bag out onto the table, close the door
 - **completeness** complete · **outcome label** goal_reached · **matches label** true
-- **camera** dual (top + wrist) · **tier** T1 core · **intervention** none
+- **camera** dual (top + wrist) · **intervention** none · passes every hard gate
 
 ## Files
 
@@ -43,5 +43,5 @@ camera alone is insufficient and `top_occluded` / camera config matter.
   so `close_door` need not produce a new gripper-close event; `end_motion_ratio`
   0.969 matches the arm still retracting at 40.3 s.
 
-This episode passes every hard gate and lands in **T1 core**: complete, dual
-camera, full timeline coverage, no human intervention, consistent strategy.
+This episode passes every hard gate: complete, dual camera, full timeline
+coverage, no human intervention, consistent strategy.

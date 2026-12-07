@@ -9,15 +9,21 @@ backend).
 Coding Agent itself does the visual understanding, semantic judgment and
 orchestration; the scripts only produce deterministic evidence (numeric metrics,
 timestamp alignment, frame sheets) and assemble the Agent's judgments into
-distributions, clusters and a curated training set.
+distributions, motion clusters and offline visual reports.
+
+![dual-camera overview sheet of one demonstration](examples/sheet.jpg)
+
+*One demonstration, two cameras (top + wrist), 12 sampled frames each — the
+public example episode, 0–40 s.*
 
 ## Why
 
 Raw demonstration batches mix successful runs with aborted recordings, truncated
 streams, human takeovers, mislabeled outcomes and inconsistent strategies.
 Feeding all of them into a VLA fine-tune teaches out-of-distribution behaviour.
-This toolkit makes every episode's quality **interpretable and auditable**, then
-lets you select a clean, consistent training set — without a black-box scorer.
+This toolkit makes every episode's quality **interpretable and auditable** —
+deterministic metrics, Agent semantic features, motion clustering and offline
+visual reports — without a black-box scorer.
 
 ## How it works
 
@@ -40,13 +46,13 @@ work/raw_features.jsonl  ──►  CODING AGENT reads sheets, writes work/seman
    ▼
    │  aggregate_features.py     joint dataset + distributions + rule groups + k-means clusters
    │  derive_v11.py             assertion-level derived features (e.g. real human intervention)
-   │  select_trainset.py        hard gates G1–G11 → quality tiers T1/T2/T3 → train/val split
+   │  select_trainset.py        hard quality gates → clean candidate pool
    ▼
 work/{dataset.jsonl, distributions.json, groups.json, selection.json}
    │  build_html.py             single standalone HTML explorer (filters + charts + sheets)
    │  reference/export_airs.py  sample export to LeRobot format
    ▼
-curated training set
+audited dataset + offline reports
 ```
 
 Design invariants:
@@ -155,18 +161,20 @@ same `(timestamps, data, columns)` contract — see `docs/development.md`.
 [`examples/`](examples/) contains one complete demonstration: the overview frame
 sheet (`sheet.jpg`), the Agent's semantic analysis (`semantic.json`) and the
 deterministic metrics (`metrics.json`). It shows a green takeout bag being taken
-out of a cabinet and the door closed — a clean T1-core episode.
+out of a cabinet and the door closed — a clean episode that passes every hard gate.
 
 ## Case study
 
-[`examples/case-study-314/`](examples/case-study-314/) documents a full run on
-314 delivery-cabinet demonstrations: 291 complete, 13 mislabeled outcomes,
-24 structurally incomplete episodes, 86 episodes with a person in frame but
-only 9 real interventions, five motion styles, and a proposed 184/20 train/val
-split. It ships the interactive explorer and the 7-page A4 PDF produced by the
-reusable templates, together with the filled report profile.
+[`examples/case-study-314/`](examples/case-study-314/) is a full run on 314
+delivery-cabinet demonstrations: completeness and label audit, assertion-level
+human presence, Agent semantic features, five motion clusters, and the complete
+interactive explorer plus A4 PDF report. **The raw demonstration dataset is not
+public** — only analysis products are shown, and real footage is limited to the
+one authorized example episode.
 
 ![interactive explorer](examples/case-study-314/assets/explorer.png)
+
+![scatter and motion clusters](examples/case-study-314/assets/explorer-cluster.png)
 
 ## License & attribution
 
