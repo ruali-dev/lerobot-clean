@@ -91,7 +91,14 @@ def quality(r, d):
     mq = sem.get('motion_quality_visual')
     cov = n.get('coverage_ratio') or 0
     lp = n.get('longest_pause_s')
-    lp = lp if isinstance(lp, (int, float)) else 0
+    # longest_pause_s is null (no interior pause) or [start_s, end_s].
+    # Use the pause DURATION (end - start); null => no mid-episode pause => 0.
+    if isinstance(lp, (list, tuple)) and len(lp) == 2:
+        lp = float(lp[1]) - float(lp[0])
+    elif isinstance(lp, (int, float)):
+        lp = float(lp)
+    else:
+        lp = 0.0
     it = n.get('idle_trail_s') or 0
     t1 = (mq in ('smooth', 'moderate') and rg <= 2 and cov >= 0.95
           and r.get('object_category') in ('paper_takeout_bag', 'green_takeout_bag')

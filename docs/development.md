@@ -58,6 +58,12 @@ Numeric metrics use the **largest** segment (max frames), not `segments[0]`.
 grid span`; `timeline_divergent` when scale > 1.5. A sheet's timestamps are raw
 video time and may differ from the aligned numeric segment — always read both.
 
+`longest_pause_s` is **null when there is no interior idle span** (continuous
+motion), otherwise a `[start_s, end_s]` interval; the pause **duration is
+end − start**. Consumers must use the duration, not treat the interval as a
+scalar (a past defect treated intervals as 0). `idle_spans` counts many short
+pauses separately — a "many pauses" episode can still have a short longest pause.
+
 ## Extending to another LeRobot backend
 
 The pipeline only needs a reader that exposes, per stream, `(timestamps_ns,
