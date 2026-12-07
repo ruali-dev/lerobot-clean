@@ -75,13 +75,13 @@ work/{dataset.jsonl, distributions.json, groups.json, selection.json}
 
 无需启动任何后端服务，直接生成单文件交互网页与可打印的 A4 矢量报告：
 
-![314 条示教运行总览：片段计数、物体类别、任务完整性、相机配置、人员入镜、介入等级与时长直方图](examples/case-study-314/assets/report-overview.png)
+![314 条示教运行总览：片段计数、物体类别、任务完整性、相机配置、人员入镜、介入等级与时长直方图](examples/case-study-314/assets/report-overview-zh.png)
 
-![特征分布：开门方式、抓取风格、提取策略、放置、运动质量、来源批次、对齐覆盖率直方图与数值摘要表](examples/case-study-314/assets/report-distributions.png)
+![特征分布：开门方式、抓取风格、提取策略、放置、运动质量、来源批次、对齐覆盖率直方图与数值摘要表](examples/case-study-314/assets/report-distributions-zh.png)
 
-![运动聚类：速度-时长散点、五张运动风格卡、高频特征组合与风格×物体热图](examples/case-study-314/assets/report-clusters.png)
+![运动聚类：速度-时长散点、五张运动风格卡、高频特征组合与风格×物体热图](examples/case-study-314/assets/report-clusters-zh.png)
 
-*314 条示教实测的矢量 A4 报告之 300 dpi 导出图（英文标注）。*
+*314 条示教实测的矢量 A4 报告之 300 dpi 导出图。*
 
 ## 实测案例：314 条外卖柜取袋示教审计
 
