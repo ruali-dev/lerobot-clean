@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Render a print-friendly multi-page A4 PDF portrait of the 314-episode dataset.
+"""Render a print-friendly multi-page A4 PDF portrait of the dataset.
 
 Pure Pillow (no browser, no extra deps). Reuses the explorer's paper/ink/brick
 visual language and objective content (features, distributions, relationships,
 motion clusters, quality issues, worked examples). Does NOT touch the interactive
-HTML. Output: 数据特征报告-314.pdf (repo root + lerobot-clean copy).
+HTML. Dataset-specific display content comes from the report profile.
+Output: <profile.out_pdf> in the repo root.
 """
 import json, os, math, collections
+import report_profile as RP
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,24 +35,58 @@ def FM(sz):
     try: return ImageFont.truetype(MONO, sz)
     except Exception: return F(sz)
 
-OBJ = {'paper_takeout_bag': '纸质外卖袋', 'green_takeout_bag': '绿色外卖袋',
-       'plastic_bag_other': '其他塑料袋', 'other': '其他物体', 'unknown': '未知'}
-COMP = {'complete': '完整完成', 'aborted': '中途放弃', 'partial': '部分完成',
-        'unclear': '无法判定', 'failed': '失败'}
-CAM = {'dual': '双相机', 'wrist_only': '仅腕部相机'}
-IL = {'none': '无人工', 'visible_only': '仅人员入镜', 'unknown': '不确定',
-      'suspected': '疑似触碰', 'contact': '人手触碰', 'takeover': '人工接管'}
-HV = {'True': '有人员入镜', 'False': '无人员入镜', 'unknown': '不确定'}
-DOOR = {'edge_pull': '拉门边', 'pull_handle': '拉把手', 'none': '无开门', 'unknown': '未知'}
-GRASP = {'handle_hook': '勾提手', 'side_pinch': '侧捏', 'top_grasp': '顶抓', 'none': '无抓取', 'unknown': '未知'}
-EXT = {'lift': '提举取出', 'drag': '拖拽取出', 'none': '无', 'unknown': '未记录'}
-PLACE = {'table': '桌面', 'none': '无放置', 'unknown': '未知'}
-MQ = {'smooth': '流畅', 'moderate': '中等', 'hesitant': '犹豫', 'jerky': '急动',
-      'many_pauses': '多停顿', 'unknown': '未知'}
-CL = {0: '慢速·多次重抓型', 1: '长时·多停顿型', 2: '短片段型', 3: '收尾空等型', 4: '流畅·干净型'}
-CLC = {0: (247, 120, 186), 1: (255, 166, 87), 2: (121, 192, 255), 3: (210, 168, 255), 4: (86, 211, 100)}
-TAG = {'cab_takeout_A': '外卖柜批次A', 'cab_takeout_B': '外卖柜批次B', 'cab_takeout_C_v2': '外卖柜批次C(v2)',
-       'cab_green': '绿袋批次', 'loose': '散放批次', 'pick_delivery_bag': '取袋批次', 'pick_place_close': '取放关门批次'}
+# Display content comes from the report profile (config/report_profile.json),
+# so the same code renders any dataset. Maps below are profile-derived views.
+P = RP.load()
+OBJ = P['labels']['object_category']
+COMP = P['labels']['completeness']
+CAM = P['labels']['camera_config']
+IL = P['labels']['intervention_level']
+HV = P['labels']['human_in_loop']
+DOOR = P['labels']['door_open_method']
+GRASP = P['labels']['grasp_style']
+EXT = P['labels']['extract_strategy']
+PLACE = P['labels']['placement_target']
+MQ = P['labels']['motion_quality_visual']
+TAG = P['labels']['tag']
+ANO = P['labels']['anomaly_type']
+CL = {k: P['labels']['cluster'].get('C%d' % k, '运动风格 %d' % k) for k in range(5)}
+
+
+def _hex_rgb(h, default):
+    try:
+        h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    except Exception:
+        return default
+
+
+_CLC_DEF = {0: (247, 120, 186), 1: (255, 166, 87), 2: (121, 192, 255), 3: (210, 168, 255), 4: (86, 211, 100)}
+CLC = {k: _hex_rgb(P['cluster_colors'].get('C%d' % k, ''), _CLC_DEF[k]) for k in range(5)}
+
+
+def obj_order(rows):
+    """Object-category display order: profile order if set, else by frequency."""
+    if OBJ:
+        return list(OBJ.keys())
+    c = collections.Counter(r['object_category'] for r in rows)
+    return [k for k, _ in c.most_common()]
+
+
+def example_uids(rows, dv):
+    """Worked examples: profile uids first, then auto-picked clean / mislabeled."""
+    uids = [u for u in P.get('examples', []) if any(r['uid'] == u for r in rows)]
+    def pick(pred):
+        for r in rows:
+            if r['uid'] not in uids and pred(r):
+                return r['uid']
+        return None
+    clean = pick(lambda r: r['completeness'] == 'complete' and r['camera_config'] == 'dual'
+                 and V(dv[r['uid']], 'intervention_level') == 'none')
+    bad = pick(lambda r: r.get('matches_outcome_label') is False)
+    for u in (clean, bad):
+        if u and u not in uids:
+            uids.append(u)
+    return uids[:3]
 
 
 def load():
@@ -82,11 +118,11 @@ class Page:
         self.idx = idx; self.total = total; self.section = section
         # header rule + running head
         self.d.line([(M, 70), (W - M, 70)], fill=INK, width=3)
-        self.d.text((M, 34), '314 条示教片段 · 客观特征与质量画像', font=F(22), fill=MUT)
+        self.d.text((M, 34), P['running_head'], font=F(22), fill=MUT)
         self.d.text((W - M, 34), section, font=F(22), fill=MUT, anchor='ra')
     def footer(self):
         self.d.line([(M, H - 70), (W - M, H - 70)], fill=RULE, width=2)
-        self.d.text((M, H - 56), 'lerobot-clean · 数据客观画像（训练决策见训练集筛选方案）', font=F(19), fill=MUT)
+        self.d.text((M, H - 56), P['footer'], font=F(19), fill=MUT)
         self.d.text((W - M, H - 56), '%d / %d' % (self.idx, self.total), font=F(19), fill=MUT, anchor='ra')
     def title(self, t, sub=None):
         self.d.text((M, self.y), t, font=F(46), fill=INK); self.y += 62
@@ -252,9 +288,9 @@ def main():
     TOTAL = 9
     # ---- P1 overview ----
     p = Page(1, TOTAL, '概览'); pages.append(p)
-    p.d.text((M, p.y), '314 条示教片段', font=F(72), fill=INK); p.y += 92
-    p.d.text((M, p.y), '客观特征 · 分布 · 关联 · 运动聚类 · 数据质量', font=F(34), fill=ACC); p.y += 56
-    p.d.text((M, p.y), '外卖柜取袋任务 · 双相机 · 10 Hz · 稳定 uid（录制时间戳）', font=F(24), fill=MUT); p.y += 60
+    p.d.text((M, p.y), P['title'], font=F(72), fill=INK); p.y += 92
+    p.d.text((M, p.y), P['subtitle'], font=F(34), fill=ACC); p.y += 56
+    p.d.text((M, p.y), P['task_line'], font=F(24), fill=MUT); p.y += 60
     p.d.line([(M, p.y), (W - M, p.y)], fill=INK, width=3); p.y += 34
     kpis = [('示教片段', n), ('完整完成', comp.get('complete', 0)), ('双相机', cam.get('dual', 0)),
             ('人工介入', Q['phys']), ('标签错位', Q['label']), ('时间轴失配', Q['td']),
@@ -303,11 +339,10 @@ def main():
     # ---- P3 relationships ----
     p = Page(3, TOTAL, '关联'); pages.append(p)
     p.title('特征关联', '交叉热图 · 相关矩阵 · 散点')
-    xs = [OBJ[k] for k in ['paper_takeout_bag', 'green_takeout_bag', 'plastic_bag_other', 'other', 'unknown']]
-    ys = [COMP[k] for k in ['complete', 'aborted', 'partial', 'unclear', 'failed']]
-    mat = [[sum(1 for r in rows if r['object_category'] == ok and r['completeness'] == ck)
-            for ok in ['paper_takeout_bag', 'green_takeout_bag', 'plastic_bag_other', 'other', 'unknown']]
-           for ck in ['complete', 'aborted', 'partial', 'unclear', 'failed']]
+    oks = obj_order(rows); cks = ['complete', 'aborted', 'partial', 'unclear', 'failed']
+    xs = [OBJ.get(k, k) for k in oks]
+    ys = [COMP.get(k, k) for k in cks]
+    mat = [[sum(1 for r in rows if r['object_category'] == ok and r['completeness'] == ck) for ok in oks] for ck in cks]
     p.heatmap(xs, ys, mat, '物体类别', '完整性')
     fields = ['dur', 'cov', 'mot', 'rg', 'sp', 'lp', 'ts', 'it']
     labels = ['时长', '覆盖率', '速度', '重抓', '急动', '停顿', '时长比', '空等']
@@ -366,19 +401,20 @@ def main():
     # ---- P5 quality ----
     p = Page(5, TOTAL, '质量问题'); pages.append(p)
     p.title('数据质量问题', '客观缺陷清单（条数 = 涉及片段；异常类另给事件次数）')
+    qstats = {'wrist': Q['wrist'], 'noik': Q['noik'], 'short': Q['partial'] - Q['wrist'] - Q['noik'], 'zero': Q['zero']}
     qrows = [
-        ('记录标签与画面不一致', Q['label'], 'outcome 标 goal_reached 但画面零运动/门未关/人手取袋'),
-        ('动作-画面时间轴失配', Q['td'], '相机跨度与对齐网格跨度比 >1.5，事件时刻不可对齐'),
-        ('对齐覆盖率偏低', Q['lowcov'], '有效帧/网格点 <0.8，数值未覆盖完整动作'),
-        ('结构残缺', Q['partial'], '仅腕部相机 %d / 缺控制流 %d / 过短 %d' % (Q['wrist'], Q['noik'], Q['partial'] - Q['wrist'] - Q['noik'])),
-        ('空片段 / 零运动', Q['degen'], '时长<5s 或速度≈0 或帧数<50；其中严格零运动 %d' % Q['zero']),
-        ('人工触碰或接管', Q['phys'], '人手移动物体/柜体或接管收尾，污染动作标签'),
-        ('顶视角严重遮挡', Q['topocc'], 'top 画面被人体/设备长时间遮挡，证据不足'),
-        ('抓空', Q['ano_miss_grasp'], '夹爪对位后未形成抓取（事件次数）'),
-        ('滑脱', Q['ano_slip'], '提手摩擦受力滑脱风险（事件次数）'),
-        ('掉落', Q['ano_drop'], '物体脱离夹爪掉落（事件次数）'),
-        ('碰撞', Q['ano_collision'], '夹爪/臂身与物体或柜体接触碰撞（事件次数）'),
-        ('需细查', Q['nr'], '12 帧总览不足以判定，建议事件锚定细查'),
+        ('记录标签与画面不一致', Q['label'], RP.fmt_quality(P, 'label', qstats)),
+        ('动作-画面时间轴失配', Q['td'], RP.fmt_quality(P, 'td', qstats)),
+        ('对齐覆盖率偏低', Q['lowcov'], RP.fmt_quality(P, 'lowcov', qstats)),
+        ('结构残缺', Q['partial'], RP.fmt_quality(P, 'partial', qstats)),
+        ('空片段 / 零运动', Q['degen'], RP.fmt_quality(P, 'degen', qstats)),
+        ('人工触碰或接管', Q['phys'], RP.fmt_quality(P, 'phys', qstats)),
+        ('顶视角严重遮挡', Q['topocc'], RP.fmt_quality(P, 'topocc', qstats)),
+        (ANO.get('miss_grasp', '抓空'), Q['ano_miss_grasp'], '夹爪对位后未形成抓取（事件次数）'),
+        (ANO.get('slip', '滑脱'), Q['ano_slip'], '抓取后物体滑脱（事件次数）'),
+        (ANO.get('drop', '掉落'), Q['ano_drop'], '物体脱离夹爪掉落（事件次数）'),
+        (ANO.get('collision', '碰撞'), Q['ano_collision'], '夹爪/臂身与物体接触碰撞（事件次数）'),
+        ('需细查', Q['nr'], RP.fmt_quality(P, 'nr', qstats)),
     ]
     for name, v, desc in qrows:
         p.d.text((M, p.y), name, font=F(26), fill=INK)
@@ -391,10 +427,7 @@ def main():
     p.text('注：人员入镜 %d 条属遥操作采集常态，不等于人工介入；真正物理介入仅 %d 条。' % (hv.get('True', 0), Q['phys']), sz=21, fill=ACC)
     p.footer()
     # ---- P6-8 examples ----
-    ex_uids = ['20261125T121706688545Z']
-    paper = next(r['uid'] for r in rows if r['object_category'] == 'paper_takeout_bag' and r['completeness'] == 'complete' and r['camera_config'] == 'dual' and V(dv[r['uid']], 'intervention_level') == 'none')
-    bad = next(r['uid'] for r in rows if r.get('matches_outcome_label') is False)
-    ex_uids += [paper, bad]
+    ex_uids = example_uids(rows, dv)
     byuid = {r['uid']: r for r in rows}
     for i, u in enumerate(ex_uids):
         p = Page(6 + i, TOTAL, '示例 %d' % (i + 1)); pages.append(p)
@@ -429,29 +462,19 @@ def main():
     # ---- P9 methods ----
     p = Page(9, TOTAL, '方法与口径'); pages.append(p)
     p.title('方法与口径', '可复现、可审计的数据画像')
-    for t in [
-        '稳定标识：uid = 文件名录制时间戳，目录路径仅作可变元数据；按 uid 断点续扫。',
-        '原始与语义分离：确定性数值/HDF5 attrs 存 raw_features；Agent 视觉推断存 semantic，互不覆盖。',
-        '只读：源录制不移动、不修改；所有产物为旁路分析文件。',
-        '数值口径：10 Hz 对齐网格；主段取最大帧数段；覆盖率=有效帧/网格点；时长比=相机跨度/网格跨度。',
-        '最长中途停顿：null=无中途停顿；[起,止] 区间，长度=止−起（全数据最大 1.6s）。',
-        '人工介入按断言级判定：否定句/建议句/遥操作入镜不计；物理介入仅 %d 条。' % Q['phys'],
-        '运动聚类：主段数值标准化后 k-means(k=5)；规则组=物体×完整性×相机×人入镜。',
-        '展示口径：自然中文见 docs/display_glossary.md；训练决策（分层/入选条件/划分/对照池）仅见训练集筛选方案，不在本画像。',
-        '代码与交互版：github.com/ruali-dev/lerobot-clean（Scripts + Skill，无服务/无模型API）。',
-    ]:
+    lp_max = max((lp_len(r['numeric'] or {}) for r in rows), default=0.0)
+    mstats = {'n': n, 'n_phys': Q['phys'], 'hv_true': hv.get('True', 0), 'lp_max': '%.1f' % lp_max}
+    for t in RP.fmt_methods(P, mstats):
         p.text('· ' + t, sz=22, gap=14)
     p.footer()
-    out1 = os.path.join(ROOT, '数据特征报告-314.pdf')
-    out2 = os.path.join(os.path.dirname(ROOT), '数据特征报告-314.pdf')
+    out = os.path.join(ROOT, P['out_pdf'])
     ims = [pg.im for pg in pages]
     if os.environ.get('PDF_DEBUG'):
         os.makedirs(os.path.join(WORK, '_pdfpages'), exist_ok=True)
         for i, pg in enumerate(pages):
             pg.im.save(os.path.join(WORK, '_pdfpages', 'p%d.png' % (i + 1)))
-    ims[0].save(out1, save_all=True, append_images=ims[1:], resolution=DPI)
-    ims[0].save(out2, save_all=True, append_images=ims[1:], resolution=DPI)
-    print('PDF pages', len(ims), '->', out2, 'MB', round(os.path.getsize(out2) / 1e6, 2))
+    ims[0].save(out, save_all=True, append_images=ims[1:], resolution=DPI)
+    print('PDF pages', len(ims), '->', out, 'MB', round(os.path.getsize(out) / 1e6, 2))
 
 
 if __name__ == '__main__':

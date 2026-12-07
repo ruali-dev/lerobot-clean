@@ -51,6 +51,10 @@ Run scripts from the repo root with the project Python (numpy/h5py/Pillow).
 7. `python scripts/select_trainset.py` → hard gates G1–G11, tiers T1/T2/T3,
    train/val split, experiment pools.
 8. `python scripts/build_html.py` → single offline HTML explorer.
+9. `python scripts/build_print_html.py` → vector A4 PDF report (headless Edge).
+   Display content (titles / labels / colours / cluster names / examples) comes from
+   `config/report_profile.json` (copy `report_profile.example.json`); the visual
+   templates stay generic — see `docs/report_templates.md`.
 
 ## Semantic annotation contract
 

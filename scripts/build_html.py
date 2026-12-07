@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build a single standalone HTML visualizing the 314-episode feature table.
+"""Build a single standalone HTML explorer for the dataset feature table.
 
 Embeds compact per-episode JSON + WebP base64 frame sheets. No external deps.
+Dataset-specific display content (titles, labels, colours) comes from the report
+profile (config/report_profile.json); the visual template stays generic.
 Inputs : work/dataset.jsonl, work/features_v11.jsonl, work/groups.json,
          work/selection.json, work/selection_summary.json, work/sheets_flat/<uid>.jpg
-Output : 数据特征可视化-314.html (repo root) + lerobot-clean copy
+Output : <profile.out_html> in the repo root.
 """
 import json, os, io, base64, sys
+import report_profile as RP
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(ROOT, 'work')
-TPL = os.path.join(ROOT, 'scripts', 'viz_template.html')
+TPL = os.path.join(ROOT, 'templates', 'viz_template.html')
 WEBP_W, WEBP_Q = 1000, 42
+P = RP.load()
 
 
 def jload(p):
@@ -127,13 +131,14 @@ def main():
     tpl = open(TPL, encoding='utf-8').read()
     data_json = json.dumps({'meta': meta, 'episodes': eps}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     imgs_json = json.dumps(imgs, separators=(',', ':'))
-    html = tpl.replace('__DATA_JSON__', data_json).replace('__IMAGES_JSON__', imgs_json)
-    out1 = os.path.join(ROOT, '数据特征可视化-314.html')
-    out2 = os.path.join(os.path.dirname(ROOT), '数据特征可视化-314.html')
-    for o in (out1, out2):
-        with open(o, 'w', encoding='utf-8') as f:
-            f.write(html)
-    print('HTML MB', round(len(html.encode('utf-8')) / 1e6, 2), '->', out2, flush=True)
+    prof = {k: P[k] for k in ('title', 'subtitle', 'task_line', 'html_title', 'labels', 'object_colors', 'cluster_colors')}
+    profile_json = json.dumps(prof, ensure_ascii=False, separators=(',', ':')).replace('</', '<' + chr(92) + '/')
+    html = (tpl.replace('__DATA_JSON__', data_json).replace('__IMAGES_JSON__', imgs_json)
+            .replace('__PROFILE_JSON__', profile_json).replace('__HTML_TITLE__', P['html_title']))
+    out = os.path.join(ROOT, P['out_html'])
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(html)
+    print('HTML MB', round(len(html.encode('utf-8')) / 1e6, 2), '->', out, flush=True)
 
 
 if __name__ == '__main__':

@@ -67,16 +67,19 @@ scripts/            reusable pipeline + analysis scripts (portable paths)
   metrics.py        original NumPy motion/QC metrics (speed, idle, MAD spikes, gripper)
   build_inventory.py probe_h5.py frames.py batch_evidence.py salvage_partial.py
   prepare_worker_input.py add_timeline.py derive_v11.py select_trainset.py
-  build_html.py viz_template.html   standalone data-feature & quality explorer
+  build_html.py build_print_html.py build_pdf.py  report builders (profile-driven)
+  report_profile.py  report profile loader (dataset display content)
+templates/          generic visual templates (viz_template.html, print.css)
 reference/          sample AIRS/LiteArm HDF5 backend (export_airs.py, inspect_airs_episode.py)
 aggregate_features.py  joint dataset + distributions + clustering
 SEMANTIC_SCHEMA.md  the Agent semantic annotation contract
 SKILL.md            instructions for a Coding Agent to run the whole workflow
-config/             tags.example.json (copy to tags.json for your dataset)
+config/             tags.example.json + report_profile.example.json (copy & fill for your dataset)
 examples/           one frame sheet + its Agent analysis + numeric metrics
 docs/development.md architecture, data contracts, extending to other backends
 docs/display_glossary.md  unified natural-Chinese display wording (reader-facing)
 docs/viz_content_spec.md  HTML scope: objective features / quality, not training decisions
+docs/report_templates.md  reusable visualization & A4 report templates (profile vs template)
 third_party/        licenses of consulted reference projects
 ```
 
@@ -109,6 +112,8 @@ python scripts/derive_v11.py
 python scripts/select_trainset.py
 
 # 6. visualize (single offline HTML)
+#    first: cp config/report_profile.example.json config/report_profile.json
+#           and fill in titles / category labels / cluster names for your dataset
 python scripts/build_html.py
 
 # 7. print-friendly A4 PDF (print-native layout, headless Edge; absolute paths)
@@ -116,6 +121,18 @@ python scripts/build_print_html.py
 #    alternatives: build_print_pdf.py (print CSS over a copy of the interactive HTML),
 #                  build_pdf.py (no-browser raster fallback)
 ```
+
+## Visualization & report templates
+
+The HTML explorer and the A4 PDF report are **reusable across datasets**: generic
+visual templates (`templates/viz_template.html`, `templates/print.css`) and chart
+emitters are separated from all dataset/task-specific display content, which lives
+in a single **report profile** (`config/report_profile.json`, gitignored). Switching
+datasets means editing the profile (titles, category labels, colours, cluster names,
+worked examples, methods wording) — not the templates or the drawing code. The
+visual style is preserved; no framework or service is introduced. See
+[`docs/report_templates.md`](docs/report_templates.md) for the profile schema and the
+reuse workflow.
 
 ## Expected episode schema
 

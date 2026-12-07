@@ -3,9 +3,11 @@ work/
 audit/
 references/
 数据特征可视化-314.html
+数据特征报告-314.pdf
 聚类报告.md
 训练集筛选方案.md
 config/tags.json
+config/report_profile.json
 
 # Raw robot recordings
 *.h5

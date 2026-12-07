@@ -7,14 +7,15 @@ stylesheet (hide filters/topbar/narrative/grid/modal/controls, page-break per
 section) and appends worked-example + methods pages, then prints the copy.
 Browser printing requires ABSOLUTE paths + --headless=new --no-sandbox
 --disable-crash-reporter (relative paths fail with exit 21 in this sandbox).
-Output: 数据特征报告-314.pdf (repo root + lerobot-clean copy).
+Output: <profile.out_pdf> in the repo root.
 """
 import base64, json, os, re, subprocess, sys
+import build_pdf as B
+from build_print_html import EDGE
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORK = os.path.join(ROOT, 'work')
-EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-SRC_HTML = os.path.join(ROOT, '数据特征可视化-314.html')
+ROOT = B.ROOT
+WORK = B.WORK
+SRC_HTML = os.path.join(ROOT, B.P['out_html'])
 
 PRINT_CSS = """
 <style id="printcss">
@@ -51,11 +52,9 @@ def main():
             r = json.loads(l); dv[r['uid']] = r['derived']
     def V(u, k):
         x = dv[u].get(k); return x.get('v') if isinstance(x, dict) else x
-    green = '20261125T121706688545Z'
-    paper = next(u for u, r in rows.items() if r['object_category'] == 'paper_takeout_bag' and r['completeness'] == 'complete' and r['camera_config'] == 'dual' and V(u, 'intervention_level') == 'none')
-    bad = next(u for u, r in rows.items() if r.get('matches_outcome_label') is False)
+    ex = B.example_uids(list(rows.values()), dv)
     extra = []
-    for i, u in enumerate([green, paper, bad]):
+    for i, u in enumerate(ex):
         r = rows[u]; sem = r['semantic']; nn = r['numeric'] or {}; op = sem.get('operation') or {}
         img = ''
         sp = os.path.join(WORK, 'sheets_flat', u + '.jpg')
@@ -76,20 +75,17 @@ def main():
                 nn.get('duration_s') or 0, nn.get('coverage_ratio') or 0, nn.get('motion_ref_rad_s') or 0,
                 esc(V(u, 'intervention_level')), len(ano), sem.get('confidence') or 0,
                 esc(((sem.get('task') or {}).get('completion_evidence') or '')[:160])))
-    extra.append(
-        '<section class="sec xsec"><header class="sec"><span class="sec-n">M</span><h2>方法与口径</h2></header>'
-        '<p>稳定标识 uid=录制时间戳；目录路径仅作可变元数据；按 uid 断点续扫；源录制只读。</p>'
-        '<p>原始数值/HDF5 attrs 与 Agent 语义推断分离存储；10Hz 对齐网格；主段取最大帧数段；覆盖率=有效帧/网格点。</p>'
-        '<p>最长中途停顿 null=无中途停顿，[起,止] 区间长度=止−起（全数据最大 1.6s）。</p>'
-        '<p>人工介入按断言级判定（否定/建议/遥操作入镜不计）；物理介入仅 9 条；人员入镜 86 条属遥操作常态。</p>'
-        '<p>运动聚类=主段数值标准化 k-means(k=5)；规则组=物体×完整性×相机×人入镜。</p>'
-        '<p>训练决策（分层/入选条件/划分/对照池）见训练集筛选方案，不在本画像。代码：github.com/ruali-dev/lerobot-clean。</p>'
-        '</section>')
+    lp_max = max((B.lp_len(r.get('numeric') or {}) for r in rows.values()), default=0.0)
+    n_phys = sum(1 for u in rows if V(u, 'intervention_level') in ('contact', 'takeover', 'suspected'))
+    hv_true = sum(1 for u in rows if V(u, 'human_in_loop') is True)
+    mstats = {'n': len(rows), 'n_phys': n_phys, 'hv_true': hv_true, 'lp_max': '%.1f' % lp_max}
+    mbody = ''.join('<p>%s</p>' % esc(t) for t in B.RP.fmt_methods(B.P, mstats))
+    extra.append('<section class="sec xsec"><header class="sec"><span class="sec-n">M</span><h2>方法与口径</h2></header>' + mbody + '</section>')
     html = html.replace('</head>', PRINT_CSS + '</head>', 1)
     html = html.replace('</body>', ''.join(extra) + '</body>', 1)
     src = os.path.join(WORK, '_print_src.html')
     open(src, 'w', encoding='utf-8').write(html)
-    out = os.path.join(os.path.dirname(ROOT), '数据特征报告-314.pdf')
+    out = os.path.join(ROOT, B.P['out_pdf'])
     cmd = [EDGE, '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-crash-reporter',
            '--no-pdf-header-footer', '--virtual-time-budget=8000',
            '--user-data-dir=' + os.path.join(WORK, '_epPrint'),
@@ -99,8 +95,6 @@ def main():
         print('PRINT FAILED exit', p.returncode, p.stderr[-800:]); sys.exit(1)
     data = open(out, 'rb').read()
     pages = len(re.findall(rb'/Type\s*/Page[^s]', data))
-    import shutil
-    shutil.copy(out, os.path.join(ROOT, '数据特征报告-314.pdf'))
     print('PDF pages', pages, 'MB', round(len(data) / 1e6, 2), '->', out)
 
 

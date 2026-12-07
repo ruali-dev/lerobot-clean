@@ -6,19 +6,37 @@ Generates a static print HTML (vector SVG charts sized in mm so text renders at
 exact pt sizes), then headless Edge print-to-pdf. Reuses build_pdf's data loading
 and label maps. Does NOT touch the interactive HTML. Crisp vector text (unlike the
 raster build_pdf.py) with rich, whitespace-balanced pagination (unlike printing the
-screen-oriented interactive layout).
-Output: 数据特征报告-314.pdf (root + lerobot-clean copy).
+screen-oriented interactive layout). The print stylesheet lives in
+templates/print.css; dataset-specific strings come from the report profile.
+Output: <profile.out_pdf> in the repo root.
 """
 import base64, collections, json, math, os, re, subprocess, sys
 import build_pdf as B
 
 ROOT = B.ROOT; WORK = B.WORK
-EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+
+
+def _find_edge():
+    e = os.environ.get('LEROBOT_CLEAN_EDGE')
+    if e:
+        return e
+    win = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+    if os.path.exists(win):
+        return win
+    import shutil
+    for name in ('msedge', 'microsoft-edge', 'chromium', 'chrome', 'google-chrome'):
+        w = shutil.which(name)
+        if w:
+            return w
+    return win
+
+
+EDGE = _find_edge()
 U = 96 / 25.4  # svg user units per mm (1 unit = 1 css px @96dpi)
 def pu(pt): return pt / 0.75  # pt -> svg user units
 CWmm = 186.0
 
-CSS = """
+_CSS_FALLBACK = """
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 body{margin:0;background:#f4f1e8;color:#151515;font-family:"Microsoft YaHei","SimHei",sans-serif}
@@ -57,6 +75,16 @@ td,th{border:.2mm solid #d6d0c2;padding:1.2mm 2mm;text-align:left}
 th{background:#e8e4d8}
 ul{margin:1mm 0;padding-left:5mm}li{font-size:9pt;margin:0 0 1.6mm;line-height:1.4}
 """
+
+
+def _read_css():
+    p = os.path.join(ROOT, 'templates', 'print.css')
+    if os.path.exists(p):
+        return open(p, encoding='utf-8').read()
+    return _CSS_FALLBACK
+
+
+CSS = _read_css()
 
 
 def svg(wmm, hmm, inner):
@@ -166,8 +194,24 @@ def scatter(pts, xlab, ylab, wmm=CWmm, hmm=58):
 
 
 def page(idx, total, section, body):
-    return ('<section class="page"><div class="hd"><span>314 条示教片段 · 客观特征与质量画像</span><span>%s</span></div>%s'
-            '<div class="ft"><span>lerobot-clean · 数据客观画像（训练决策见训练集筛选方案）</span><span>%d / %d</span></div></section>') % (section, body, idx, total)
+    return ('<section class="page"><div class="hd"><span>%s</span><span>%s</span></div>%s'
+            '<div class="ft"><span>%s</span><span>%d / %d</span></div></section>') % (B.P['running_head'], section, body, B.P['footer'], idx, total)
+
+
+def fval(r, dv, f):
+    """Generic categorical field accessor: derived -> semantic.operation -> semantic -> top-level."""
+    x = (dv.get(r['uid']) or {}).get(f)
+    if isinstance(x, dict):
+        return x.get('v')
+    if x is not None:
+        return x
+    sem = r.get('semantic') or {}
+    op = sem.get('operation') or {}
+    if f in op:
+        return op[f]
+    if f in sem:
+        return sem[f]
+    return r.get(f)
 
 
 def main():
@@ -213,8 +257,8 @@ def main():
     # P1
     kpis = [('示教片段', n), ('完整完成', comp.get('complete', 0)), ('双相机', cam.get('dual', 0)), ('人工介入', Q['phys']),
             ('标签错位', Q['label']), ('时间轴失配', Q['td']), ('结构残缺', Q['partial']), ('需细查', Q['nr'])]
-    b = '<h1>314 条示教片段</h1><p class="sub acc">客观特征 · 分布 · 关联 · 运动聚类 · 数据质量</p>'
-    b += '<p class="sub">外卖柜取袋任务 · 双相机 · 10 Hz · 稳定 uid（录制时间戳）</p>'
+    b = '<h1>%s</h1><p class="sub acc">%s</p>' % (B_esc(B.P['title']), B_esc(B.P['subtitle']))
+    b += '<p class="sub">%s</p>' % B_esc(B.P['task_line'])
     b += '<div class="kpis">' + ''.join('<div class="kpi"><b>%d</b><span>%s</span></div>' % (v, l) for l, v in kpis) + '</div>'
     b += '<h3>物体类别</h3>' + bars(obj, B.OBJ)
     b += '<h3>任务完整性</h3>' + bars(comp, B.COMP)
@@ -224,8 +268,13 @@ def main():
     pages.append(page(1, TOTAL, '概览', b))
     # P2
     b = '<h2>特征分布</h2>'
-    b += '<div class="two"><div><h3>开门方式</h3>' + bars(door, B.DOOR) + '<h3>提取策略</h3>' + bars(ext, B.EXT) + '<h3>运动质量</h3>' + bars(mq, B.MQ) + '</div>'
-    b += '<div><h3>抓取</h3>' + bars(grasp, B.GRASP) + '<h3>放置</h3>' + bars(place, B.PLACE) + '<h3>来源批次</h3>' + bars(tag, B.TAG) + '</div></div>'
+    def distbars(side):
+        out = ''
+        for it in B.P['distributions'][side]:
+            c = cnt(lambda r: fval(r, dv, it['field']))
+            out += '<h3>%s</h3>' % B_esc(it['label']) + bars(c, B.P['labels'].get(it['field'], {}))
+        return out
+    b += '<div class="two"><div>' + distbars('left') + '</div><div>' + distbars('right') + '</div></div>'
     b += hist(covs, [.5, .6, .7, .8, .9, .95, 1.0, 1.01], '动作-画面对齐覆盖率')
     b += '<h3>数值概览（主段）</h3><table><tr><th>指标</th><th>最小</th><th>中位</th><th>均值</th><th>最大</th></tr>'
     for lab, vals in [('时长 s', durs), ('覆盖率', covs), ('速度参考', [(r['numeric'] or {}).get('motion_ref_rad_s') or 0 for r in rows]), ('重抓次数', [((r['semantic'].get('operation') or {}).get('regrasp_count') or 0) for r in rows])]:
@@ -234,7 +283,7 @@ def main():
     b += '</table>'
     pages.append(page(2, TOTAL, '分布', b))
     # P3
-    oks = ['paper_takeout_bag', 'green_takeout_bag', 'plastic_bag_other', 'other', 'unknown']
+    oks = B.obj_order(rows)
     cks = ['complete', 'aborted', 'partial', 'unclear', 'failed']
     mat = [[sum(1 for r in rows if r['object_category'] == ok and r['completeness'] == ck) for ok in oks] for ck in cks]
     b = '<h2>特征关联</h2>'
@@ -281,18 +330,20 @@ def main():
     pages.append(page(4, TOTAL, '运动聚类', b))
     # P5
     b = '<h2>数据质量问题</h2>'
-    qrows = [('记录标签与画面不一致', Q['label'], 'outcome 标 goal_reached 但画面零运动/门未关/人手取袋'),
-             ('动作-画面时间轴失配', Q['td'], '相机跨度/对齐网格跨度 >1.5，事件时刻不可对齐'),
-             ('对齐覆盖率偏低', Q['lowcov'], '有效帧/网格点 <0.8'),
-             ('结构残缺', Q['partial'], '仅腕 %d / 缺控制流 %d / 过短 %d' % (Q['wrist'], Q['noik'], Q['partial'] - Q['wrist'] - Q['noik'])),
-             ('空片段 / 零运动', Q['degen'], '时长<5s 或速度≈0 或帧数<50；严格零运动 %d' % Q['zero']),
-             ('人工触碰或接管', Q['phys'], '人手移动物体/柜体或接管收尾'),
-             ('顶视角严重遮挡', Q['topocc'], 'top 被人体/设备长时间遮挡'),
-             ('需细查', Q['nr'], '12 帧总览不足判定，建议事件锚定细查')]
+    qstats = {'wrist': Q['wrist'], 'noik': Q['noik'], 'short': Q['partial'] - Q['wrist'] - Q['noik'], 'zero': Q['zero']}
+    qrows = [('记录标签与画面不一致', Q['label'], B.RP.fmt_quality(B.P, 'label', qstats)),
+             ('动作-画面时间轴失配', Q['td'], B.RP.fmt_quality(B.P, 'td', qstats)),
+             ('对齐覆盖率偏低', Q['lowcov'], B.RP.fmt_quality(B.P, 'lowcov', qstats)),
+             ('结构残缺', Q['partial'], B.RP.fmt_quality(B.P, 'partial', qstats)),
+             ('空片段 / 零运动', Q['degen'], B.RP.fmt_quality(B.P, 'degen', qstats)),
+             ('人工触碰或接管', Q['phys'], B.RP.fmt_quality(B.P, 'phys', qstats)),
+             ('顶视角严重遮挡', Q['topocc'], B.RP.fmt_quality(B.P, 'topocc', qstats)),
+             ('需细查', Q['nr'], B.RP.fmt_quality(B.P, 'nr', qstats))]
     for t, v, d in qrows:
         b += '<div class="qrow"><span class="n">%d</span><span class="t">%s</span><div class="d">%s</div></div>' % (v, t, d)
     b += '<h3>异常事件（次数 / 涉及片段）</h3><table><tr><th>类型</th><th>次数</th><th>片段</th></tr>'
-    for t, lab in [('miss_grasp', '抓空'), ('slip', '滑脱'), ('drop', '掉落'), ('collision', '碰撞'), ('shake', '急动'), ('retry', '重试'), ('occlusion', '遮挡'), ('truncation', '截断')]:
+    for t in ['miss_grasp', 'slip', 'drop', 'collision', 'shake', 'retry', 'occlusion', 'truncation']:
+        lab = B.ANO.get(t, t)
         b += '<tr><td>%s</td><td>%d</td><td>%d</td></tr>' % (lab, Q['ano_' + t], anoep[t])
     b += '</table>'
     b += '<p class="note">注：夹爪阈值开合事件 ≠ 抓取/释放时刻；人员入镜 %d 条属遥操作常态，真正物理介入仅 %d 条。</p>' % (hv.get('True', 0), Q['phys'])
@@ -301,11 +352,9 @@ def main():
     b += '<h3>人员入镜 × 介入等级</h3>' + heatmap([B.IL[k] for k in iks], [B.HV[k] for k in hks], hmat, rowmm=6)
     pages.append(page(5, TOTAL, '质量问题', b))
     # P6-8 examples
-    green = '20261125T121706688545Z'
-    paper = next(r['uid'] for r in rows if r['object_category'] == 'paper_takeout_bag' and r['completeness'] == 'complete' and r['camera_config'] == 'dual' and B.V(dv[r['uid']], 'intervention_level') == 'none')
-    bad = next(r['uid'] for r in rows if r.get('matches_outcome_label') is False)
+    ex = B.example_uids(rows, dv)
     byuid = {r['uid']: r for r in rows}
-    for i, u in enumerate([green, paper, bad]):
+    for i, u in enumerate(ex):
         r = byuid[u]; sem = r['semantic']; nn = r['numeric'] or {}; op = sem.get('operation') or {}; tk = sem.get('task') or {}
         b = '<h2>示例 %d · %s</h2><p class="sub">%s · %s · %s</p>' % (i + 1, u, B.OBJ.get(r['object_category'], ''), B.COMP.get(r['completeness'], ''), B.CAM.get(r['camera_config'], ''))
         sp = os.path.join(WORK, 'sheets_flat', u + '.jpg')
@@ -332,14 +381,9 @@ def main():
         pages.append(page(6 + i, TOTAL, '示例 %d' % (i + 1), b))
     # P9 methods + dictionary
     b = '<h2>方法与口径</h2><ul>'
-    for t in ['稳定标识 uid=录制时间戳；目录路径仅作可变元数据；按 uid 断点续扫；源录制只读。',
-              '原始数值/HDF5 attrs 与 Agent 语义推断分离存储，互不覆盖。',
-              '10Hz 对齐网格；主段取最大帧数段；覆盖率=有效帧/网格点；时长比=相机跨度/网格跨度。',
-              '最长中途停顿 null=无中途停顿；[起,止] 区间长度=止−起（全数据最大 1.6s）。',
-              '人工介入按断言级判定（否定/建议/遥操作入镜不计）；物理介入仅 %d 条。' % Q['phys'],
-              '运动聚类=主段数值标准化 k-means(k=5)；规则组=物体×完整性×相机×人入镜。',
-              '训练决策（分层/入选条件/划分/对照池）见训练集筛选方案，不在本画像。',
-              '代码与交互版：github.com/ruali-dev/lerobot-clean（Scripts + Skill，无服务/无模型API）。']:
+    lp_max = max((B.lp_len(r['numeric'] or {}) for r in rows), default=0.0)
+    mstats = {'n': n, 'n_phys': Q['phys'], 'hv_true': hv.get('True', 0), 'lp_max': '%.1f' % lp_max}
+    for t in B.RP.fmt_methods(B.P, mstats):
         b += '<li>%s</li>' % t
     b += '</ul><h3>指标字典</h3><table><tr><th>指标</th><th>含义</th></tr>'
     for lab, mean in [('片段时长', '对齐主段持续时间（秒）'), ('对齐覆盖率', '有效帧/网格点，1=完整覆盖'), ('速度参考', '本条"运动中"速度中位（rad/s）'),
@@ -355,15 +399,13 @@ def main():
     html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>%s</style></head><body>%s</body></html>' % (CSS, ''.join(pages))
     src = os.path.join(WORK, '_print_native.html')
     open(src, 'w', encoding='utf-8').write(html)
-    out = os.path.join(os.path.dirname(ROOT), '数据特征报告-314.pdf')
+    out = os.path.join(ROOT, B.P['out_pdf'])
     cmd = [EDGE, '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-crash-reporter', '--no-pdf-header-footer',
            '--virtual-time-budget=5000', '--user-data-dir=' + os.path.join(WORK, '_epPrint2'), '--print-to-pdf=' + out, src]
     p = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
     if not os.path.exists(out):
         print('PRINT FAILED', p.returncode, p.stderr[-600:]); sys.exit(1)
     data = open(out, 'rb').read()
-    import shutil
-    shutil.copy(out, os.path.join(ROOT, '数据特征报告-314.pdf'))
     print('PDF pages', len(re.findall(rb'/Type\s*/Page[^s]', data)), 'MB', round(len(data) / 1e6, 2))
 
 

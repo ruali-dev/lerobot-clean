@@ -30,7 +30,8 @@ back is `semantic/<uid>.json` (see `SEMANTIC_SCHEMA.md`).
 | `aggregate_features.py` | join raw+semantic → `dataset.jsonl`, distributions, rule groups, NumPy k-means clusters |
 | `scripts/derive_v11.py` | parse assertion-level `key=value` tokens + guarded text evidence → `features_v11.jsonl` with provenance |
 | `scripts/select_trainset.py` | gates G1–G11, tiers T1/T2/T3, stratified split, experiment pools → `selection.json` |
-| `scripts/build_html.py` + `viz_template.html` | embed compact JSON + WebP sheets into one offline HTML explorer |
+| `scripts/build_html.py` + `templates/viz_template.html` | embed compact JSON + WebP sheets into one offline HTML explorer |
+| `scripts/build_print_html.py` / `build_pdf.py` + `templates/print.css` | profile-driven A4 PDF report (vector / raster); see `docs/report_templates.md` |
 | `reference/export_airs.py` | sample backend: align + export successful episodes to LeRobot layout |
 | `reference/inspect_airs_episode.py` | dump streams/timestamps/attrs without decoding images |
 

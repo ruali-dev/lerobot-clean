@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>外卖柜演示数据 · 客观特征与质量画像 · 314</title>
+<title>__HTML_TITLE__</title>
 <style>
 :root{
 --paper:#f4f1e8;--paper2:#ece8dc;--sheet:#faf8f2;
@@ -254,8 +254,8 @@ td{padding:5px 0;font-variant-numeric:tabular-nums;word-break:break-word}
 <div class="app">
 <aside class="side">
   <h1>筛选</h1>
-  <div class="sub">314 条 · 片段编号稳定 · 只读</div>
-  <div class="fsec"><label for="q">搜索片段编号</label><input type="text" id="q" placeholder="20261124T12..."></div>
+  <div class="sub" id="sideSub"></div>
+  <div class="fsec"><label for="q">搜索片段编号</label><input type="text" id="q" placeholder="片段编号"></div>
   <div class="fsec"><label>物体类别</label><div class="chips" id="f-object_category"></div></div>
   <div class="fsec"><label>任务完整性</label><div class="chips" id="f-completeness"></div></div>
   <div class="fsec"><label>相机</label><div class="chips" id="f-camera_config"></div></div>
@@ -275,7 +275,7 @@ td{padding:5px 0;font-variant-numeric:tabular-nums;word-break:break-word}
 
 <div class="col">
   <div class="topbar">
-    <span class="tb-n" id="tbCount">314</span><span class="tb-t">/ 314 条</span>
+    <span class="tb-n" id="tbCount"></span><span class="tb-t" id="tbTotal"></span>
     <nav class="tb-nav"><a href="#narrative">叙事</a><a href="#sec-kpi">概览</a><a href="#sec-dist">分布</a><a href="#sec-rel">关联</a><a href="#sec-cluster">聚类</a><a href="#sec-quality">质量</a><a href="#sec-eps">片段</a></nav>
     <button class="btn sm" id="filterToggle">筛选</button>
   </div>
@@ -283,20 +283,20 @@ td{padding:5px 0;font-variant-numeric:tabular-nums;word-break:break-word}
   <header class="mast">
     <div class="mast-k">机器人示教数据 · 只读快照</div>
     <h1>客观特征<br>与质量画像</h1>
-    <div class="mast-meta"><span>314 条示教片段</span><span>外卖柜取袋</span><span>双相机 · 10Hz</span><a href="#work">跳过叙事 ↓</a></div>
+    <div class="mast-meta"><span id="mastTitle"></span><span id="mastTask"></span><span id="mastN"></span><a href="#work">跳过叙事 ↓</a></div>
   </header>
 
   <section class="narr" id="narrative">
     <div class="stage" id="stage" data-step="0">
-      <div class="stage-head"><div class="stage-num" id="stageNum">314</div><div class="stage-lab" id="stageLab">条示教片段</div></div>
+      <div class="stage-head"><div class="stage-num" id="stageNum"></div><div class="stage-lab" id="stageLab">条示教片段</div></div>
       <div class="stage-grid" id="stageGrid"></div>
       <div class="stage-note" id="stageNote"></div>
     </div>
     <div class="steps">
-      <article class="step" data-step="0"><span class="k">1 / 5</span><h3><span id="st0">314</span> 条示教片段</h3><p>一个点 = 一条示教片段，按运动风格排列。</p></article>
-      <article class="step" data-step="1"><span class="k">2 / 5</span><h3>纸质外卖袋 <span id="st1">130</span> 条</h3><p>绿色外卖袋同样 <span id="st1b">130</span> 条；其余 <span id="st1c">54</span> 条为其他塑料袋 / 其他物体 / 未知。</p></article>
-      <article class="step" data-step="2"><span class="k">3 / 5</span><h3><span id="st2">102</span> 条<span id="st2n">流畅·干净型</span></h3><p>共 5 种运动风格：<span id="st2b"></span></p></article>
-      <article class="step" data-step="3"><span class="k">4 / 5</span><h3><span id="st3">0</span> 条涉及质量隐患</h3><p>标签错位 <span id="st3a">13</span> · 时间轴失配 <span id="st3b">6</span> · 结构残缺 <span id="st3c">24</span> · 人工介入 <span id="st3d">9</span>（可重叠）。</p></article>
+      <article class="step" data-step="0"><span class="k">1 / 5</span><h3><span id="st0"></span> 条示教片段</h3><p>一个点 = 一条示教片段，按运动风格排列。</p></article>
+      <article class="step" data-step="1"><span class="k">2 / 5</span><h3><span id="st1n"></span> <span id="st1"></span> 条</h3><p><span id="st1s">其次 <span id="st1bn"></span> <span id="st1b"></span> 条</span><span id="st1r">；其余 <span id="st1c"></span> 条</span><span id="st1e">。</span></p></article>
+      <article class="step" data-step="2"><span class="k">3 / 5</span><h3><span id="st2"></span> 条<span id="st2n"></span></h3><p>共 <span id="st2k"></span> 种运动风格：<span id="st2b"></span></p></article>
+      <article class="step" data-step="3"><span class="k">4 / 5</span><h3><span id="st3"></span> 条涉及质量隐患</h3><p>标签错位 <span id="st3a"></span> · 时间轴失配 <span id="st3b"></span> · 结构残缺 <span id="st3c"></span> · 人工介入 <span id="st3d"></span>（可重叠）。</p></article>
       <article class="step" data-step="4"><span class="k">5 / 5</span><h3>进入工作区</h3><p>筛选 · 交叉热图 · 相关矩阵 · 散点 · 运动聚类 · 质量问题 · 片段浏览</p><a class="btn" href="#work">开始筛选 ↓</a></article>
     </div>
   </section>
@@ -365,10 +365,12 @@ td{padding:5px 0;font-variant-numeric:tabular-nums;word-break:break-word}
 
 <script id="payload" type="application/json">__DATA_JSON__</script>
 <script id="imgs" type="application/json">__IMAGES_JSON__</script>
+<script id="profile" type="application/json">__PROFILE_JSON__</script>
 <script>
 "use strict";
 const DATA=JSON.parse(document.getElementById('payload').textContent);
 const IMGS=JSON.parse(document.getElementById('imgs').textContent);
+const PROFILE=JSON.parse(document.getElementById('profile').textContent);
 const EPS=DATA.episodes;
 const byUid={}; EPS.forEach(e=>byUid[e.u]=e);
 const PAGE=48;
@@ -379,8 +381,31 @@ const LABEL={object_category:'物体类别',completeness:'任务完整性',inter
 const SHORT={dur:'时长',cov:'覆盖率',mot:'速度',rg:'重抓',sp:'急动',lp:'停顿',ts:'时长比',it:'空等'};
 /* payload 把这三个逻辑字段存在短键上 */
 const FIELDKEY={intervention_level:'il',extract_strategy:'es',camera_config:'cam'};
-const CLHEX=['#b4622c','#3f5a6b','#7d8c55','#8b7b96','#151515'];
-const OBJHEX={paper_takeout_bag:'#151515',green_takeout_bag:'#3f5a6b',plastic_bag_other:'#7d8c55',other:'#b4622c',unknown:'#a29b8d'};
+const CLKEYS=[...new Set(EPS.map(e=>e.cl))].filter(c=>Number.isInteger(c)&&c>=0).sort((a,b)=>a-b);
+const CLHEX=(function(){
+  const src=(PROFILE&&PROFILE.cluster_colors)||{},DEF=['#b4622c','#3f5a6b','#7d8c55','#8b7b96','#151515'];
+  const n=Math.max(5,CLKEYS.length?Math.max.apply(null,CLKEYS)+1:0),o=[],used={};
+  for(let c=0;c<n;c++){const v=src['C'+c];if(typeof v==='string'&&v){o[c]=v;used[v.toLowerCase()]=1;}}
+  let i=0;
+  for(let c=0;c<n;c++){
+    if(o[c])continue;
+    while(i<DEF.length&&used[DEF[i].toLowerCase()])i++;
+    o[c]=DEF[i%DEF.length];used[DEF[i%DEF.length].toLowerCase()]=1;i++;
+  }
+  return o;
+})();
+const OBJHEX=(function(){
+  const src=(PROFILE&&PROFILE.object_colors)||{},DEF=['#151515','#3f5a6b','#7d8c55','#b4622c','#8b7b96','#a29b8d'];
+  const o={},used={};
+  Object.keys(src).forEach(k=>{const v=src[k];if(typeof v==='string'&&v){o[k]=v;used[v.toLowerCase()]=1;}});
+  let i=0;
+  Object.keys(counts('object_category')).sort().forEach(k=>{
+    if(o[k]!==undefined)return;
+    while(i<DEF.length&&used[DEF[i].toLowerCase()])i++;
+    o[k]=DEF[i%DEF.length];used[DEF[i%DEF.length].toLowerCase()]=1;i++;
+  });
+  return o;
+})();
 const ILHEX={none:'#a29b8d',visible_only:'#3f5a6b',unknown:'#c8c1b1',suspected:'#b4622c',contact:'#c2410c',takeover:'#c2410c'};
 const COMPHEX={complete:'#151515',aborted:'#c2410c',partial:'#b4622c',unclear:'#a29b8d',failed:'#8b7b96'};
 const state={q:'',cat:{},num:{},flags:{},page:1};
@@ -390,8 +415,8 @@ let numDirty=false;
 
 /* ---------- 展示文案（glossary）；内部代号只进 tooltip ---------- */
 const DASH='—';
-const TOK={
- object_category:{paper_takeout_bag:'纸质外卖袋',green_takeout_bag:'绿色外卖袋',plastic_bag_other:'其他塑料袋',other:'其他物体',unknown:'未知'},
+/* schema 级通用词表（兜底）+ PROFILE.labels 覆盖；物体/批次/风格等数据集专有词条只来自 profile */
+const TOK_BASE={
  completeness:{complete:'完整完成',aborted:'中途放弃',partial:'部分完成',unclear:'无法判定',failed:'失败',unknown:'未知'},
  intervention_level:{none:'无人工',visible_only:'仅人员入镜',suspected:'疑似触碰',contact:'人手触碰',takeover:'人工接管',unknown:'不确定'},
  human_in_loop:{true:'有人员入镜',false:'无人员入镜',unknown:'不确定'},
@@ -406,13 +431,41 @@ const TOK={
  door_stay_open:{true:'是',false:'否',unknown:'未记录'},
  placement_upright:{true:'是',false:'否',unknown:'未记录'},
  outcome:{goal_reached:'目标达成',operator_abort:'操作员中止'},
- cluster:{C0:'慢速·多次重抓型',C1:'长时·多停顿型',C2:'短片段型',C3:'收尾空等型',C4:'流畅·干净型'},
- tag:{cab_takeout_A:'外卖柜批次A',cab_takeout_B:'外卖柜批次B',cab_takeout_C_v2:'外卖柜批次C(v2)',cab_green:'绿袋批次',loose:'散放批次',pick_delivery_bag:'取袋批次',pick_place_close:'取放关门批次'},
  color:{white:'白色',green:'绿色',red:'红色',red_white:'红白',brown:'棕色',brown_kraft:'牛皮纸棕',kraft_brown:'牛皮纸棕',black:'黑色',blue:'蓝色',yellow:'黄色',unknown:'未知'},
  severity:{info:'提示',warn:'注意',error:'严重'},
  anomaly:{shake:'急动',retry:'重试',miss_grasp:'抓空',slip:'滑脱',drop:'掉落',collision:'碰撞',occlusion:'遮挡',truncation:'截断',other:'其他'}
 };
-const CLINFO={C0:'时长38s、开合事件7.1、绿袋为主',C1:'时长46s、急动6.3、空闲段5.2、纸袋为主',C2:'时长27s、含较多失败/中断',C3:'尾部空闲0.43s、结束仍在动比例低',C4:'时长26s、速度参考1.02、急动1.2、几乎全完整'};
+const TOK=(function(){
+  const o={};
+  Object.keys(TOK_BASE).forEach(f=>{o[f]=Object.assign({},TOK_BASE[f]);});
+  const L=(PROFILE&&PROFILE.labels)||{};
+  Object.keys(L).forEach(f=>{
+    const src=L[f];if(!src||typeof src!=='object')return;
+    const key=f==='anomaly_type'?'anomaly':f;
+    const m=o[key]||(o[key]={});
+    Object.keys(src).forEach(k=>{
+      const v=src[k];if(v===null||v===undefined)return;
+      const s=String(v);m[k]=s;
+      /* profile 里的布尔键可能是 Python 写法 True/False，统一成 JS 可查的两种形式 */
+      if(/^(true|false)$/i.test(k)){m[k.toLowerCase()]=s;m[k.charAt(0).toUpperCase()+k.slice(1).toLowerCase()]=s;}
+    });
+  });
+  return o;
+})();
+/* 簇注释：profile.cluster_info 优先，否则由成员均值生成，不写死数据集文案 */
+const CLINFO=(function(){
+  const src=(PROFILE&&(PROFILE.cluster_info||PROFILE.cluster_desc))||{};
+  const o={};
+  CLKEYS.forEach(c=>{
+    const k='C'+c;
+    if(src[k]){o[k]=String(src[k]);return;}
+    const m=EPS.filter(e=>e.cl===c);
+    const parts=[['dur','时长',1],['mot','速度',2],['sp','急动',1],['it','空等',2],['rg','重抓',1]]
+      .map(([f,l,d])=>{const v=mean(m,f);return v==null?null:l+' '+v.toFixed(d);}).filter(Boolean);
+    if(parts.length)o[k]=parts.join('、');
+  });
+  return o;
+})();
 const NULLLAB={lp:'无中途停顿'};
 function num(v){if(typeof v!=='number'||!isFinite(v))return DASH;return Number.isInteger(v)?String(v):String(+v.toFixed(4));}
 function fmt(v,f){
@@ -430,6 +483,7 @@ function fmt(v,f){
   return s;
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function vis(id,on){const el=document.getElementById(id);if(el)el.style.display=on?'':'none';}
 function jn(parts){return parts.map(p=>esc(p)).join(' / ');}
 function tip(f,k){return f==='cluster'?(k+(CLINFO[k]?' · '+CLINFO[k]:'')):k;}
 
@@ -635,8 +689,8 @@ function sum(a){return a.reduce((x,y)=>x+y,0);}
 function renderClusters(){
   const host=document.getElementById('clusters');if(!host)return;
   let s='';
-  for(let c=0;c<5;c++){
-    const key='C'+c,m=EPS.filter(e=>e.cl===c);if(!m.length)continue;
+  CLKEYS.forEach(c=>{
+    const key='C'+c,m=EPS.filter(e=>e.cl===c);if(!m.length)return;
     const oc=counts('object_category',m),co=counts('completeness',m);
     const top=Object.keys(oc).sort((a,b)=>oc[b]-oc[a])[0];
     const comp=co.complete||0;
@@ -647,7 +701,7 @@ function renderClusters(){
       <dl class="cl-p">${prof}</dl>
       <div class="cl-t">物体倾向：${esc(fmt(top,'object_category'))} ${Math.round(oc[top]/m.length*100)}%<br>完整完成 ${Math.round(comp/m.length*100)}%</div>
     </button>`;
-  }
+  });
   host.innerHTML=s;
   host.querySelectorAll('.cl-card').forEach(b=>b.onclick=()=>toggleCat('cluster',b.dataset.k));
 }
@@ -835,11 +889,22 @@ function tweenNum(el,to,anim){
   const tick=()=>{if(el._tok!==tok)return;i++;const p=i/N,k=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*k);if(i<N)setTimeout(tick,32);};
   tick();
 }
+/* 舞台点配色与散点/图例保持一致：--c0…--c4 运行时取自 CLHEX（profile.cluster_colors，缺省回退 CSS 默认）；
+   步骤 1 的 obj-b 高亮沿用 CSS 默认 --c1，不随簇色变化 */
+function syncStageVars(step){
+  const st=document.getElementById('stage');if(!st||!st.style||typeof st.style.setProperty!=='function')return;
+  for(let c=0;c<5;c++){
+    const k='--c'+c;
+    if(!(step===1&&c===1)&&CLHEX[c])st.style.setProperty(k,CLHEX[c]);
+    else if(typeof st.style.removeProperty==='function')st.style.removeProperty(k);
+  }
+}
 function setNarrativeStep(i,anim){
   if(i==null||isNaN(i))return;
   const stage=document.getElementById('stage');
   curStep=i;
   if(stage)stage.setAttribute('data-step',String(i));
+  syncStageVars(i);
   const d=STEPDEF[i]||STEPDEF[0];
   if(d){
     tweenNum(document.getElementById('stageNum'),d.n(),anim!==false);
@@ -853,32 +918,40 @@ function setNarrativeStep(i,anim){
 function buildStage(){
   const host=document.getElementById('stageGrid');if(!host)return;
   const qIdx=[],clIdx={};
+  const ocAll=counts('object_category');
+  const ocKeys=Object.keys(ocAll).sort((a,b)=>ocAll[b]-ocAll[a]);
+  const topKey=ocKeys.length?ocKeys[0]:null,secKey=ocKeys.length>1?ocKeys[1]:null;
   let s=`<svg id="stageSvg" viewBox="0 0 ${SG_W} ${SG_H}" preserveAspectRatio="xMidYMid meet">`;
   STAGE_ORDER.forEach((e,i)=>{
     const p=sgPos(i);
     const q=QDEF.ml.test(e)||QDEF.td.test(e)||QDEF.partial.test(e)||QDEF.phys.test(e);
     if(q)qIdx.push(i);
     (clIdx[e.cl]=clIdx[e.cl]||[]).push(i);
-    const oc=e.object_category==='paper_takeout_bag'?' obj-a':(e.object_category==='green_takeout_bag'?' obj-b':'');
+    const ok=String(e.object_category);
+    const oc=ok===topKey?' obj-a':(ok===secKey?' obj-b':'');
     s+=`<circle class="sd c${e.cl}${q?' q':''}${oc}" cx="${p[0]}" cy="${p[1]}" r="${SG_R}"><title>${e.u} · ${esc(fmt('C'+e.cl,'cluster'))}</title></circle>`;
   });
   s+='</svg>';
   host.innerHTML=s;
   sgSvg=document.getElementById('stageSvg');
-  const oc=counts('object_category');
-  const nPaper=oc.paper_takeout_bag||0,nGreen=oc.green_takeout_bag||0,nOther=EPS.length-nPaper-nGreen;
-  let bigC=0,bigN=0;Object.keys(clIdx).forEach(c=>{if(clIdx[c].length>bigN){bigN=clIdx[c].length;bigC=+c;}});
-  const others=[0,1,2,3,4].filter(c=>c!==bigC).map(c=>`${fmt('C'+c,'cluster')} ${(clIdx[c]||[]).length}`).join(' · ');
+  const nTop=topKey===null?0:ocAll[topKey],nSec=secKey===null?0:ocAll[secKey],nOther=Math.max(0,EPS.length-nTop-nSec);
+  const topLab=topKey===null?'':fmt(topKey,'object_category'),secLab=secKey===null?'':fmt(secKey,'object_category');
+  let bigC=CLKEYS.length?CLKEYS[0]:0,bigN=0;
+  CLKEYS.forEach(c=>{const n=(clIdx[c]||[]).length;if(n>bigN){bigN=n;bigC=c;}});
+  const others=CLKEYS.filter(c=>c!==bigC).map(c=>`${fmt('C'+c,'cluster')} ${(clIdx[c]||[]).length}`).join(' · ');
   const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
-  set('st0',EPS.length);set('st1',nPaper);set('st1b',nGreen);set('st1c',nOther);
-  set('st2',bigN);set('st2n',fmt('C'+bigC,'cluster'));set('st2b',others);
+  set('st0',EPS.length);set('st1n',topLab);set('st1',nTop);set('st1bn',secLab);set('st1b',nSec);set('st1c',nOther);
+  vis('st1s',secKey!==null);vis('st1r',nOther>0);vis('st1e',secKey!==null||nOther>0);
+  set('st2',bigN);set('st2n',fmt('C'+bigC,'cluster'));set('st2k',CLKEYS.length);set('st2b',others);
   set('st3',qIdx.length);set('st3a',QCOUNT.ml);set('st3b',QCOUNT.td);set('st3c',QCOUNT.partial);set('st3d',QCOUNT.phys);
   const cmp=(l,n,mx,cls)=>`<div class="cmp${cls?' '+cls:''}"><span>${esc(l)}</span><span class="cb"><span class="cf" style="width:${(n/mx*100).toFixed(1)}%"></span></span><span class="cn">${n}</span></div>`;
   STEPDEF[0]={n:()=>EPS.length,lab:'条示教片段',vb:()=>SG_FULL};
-  STEPDEF[1]={n:()=>nPaper,lab:'条纸质外卖袋 · '+nGreen+' 条绿色外卖袋',vb:()=>SG_FULL,
-    note:()=>{const mx=Math.max(nPaper,nGreen,nOther);return cmp('纸质外卖袋',nPaper,mx)+cmp('绿色外卖袋',nGreen,mx)+cmp('其他',nOther,mx);}};
-  STEPDEF[2]={n:()=>bigN,lab:'条'+fmt('C'+bigC,'cluster')+' · 共 5 种运动风格',vb:()=>focusRows(clIdx[bigC]),
-    note:()=>{const mx=Math.max(1,...[0,1,2,3,4].map(c=>(clIdx[c]||[]).length));return [0,1,2,3,4].map(c=>cmp(fmt('C'+c,'cluster'),(clIdx[c]||[]).length,mx,c===bigC?'acc':'')).join('');}};
+  STEPDEF[1]={n:()=>nTop,lab:'条'+topLab+(secKey!==null?' · '+nSec+' 条'+secLab:''),vb:()=>SG_FULL,
+    note:()=>{const mx=Math.max(1,nTop,nSec,nOther);let h=cmp(topLab||DASH,nTop,mx);
+      if(secKey!==null)h+=cmp(secLab,nSec,mx)+cmp('其他',nOther,mx);
+      return h;}};
+  STEPDEF[2]={n:()=>bigN,lab:'条'+fmt('C'+bigC,'cluster')+' · 共 '+CLKEYS.length+' 种运动风格',vb:()=>focusRows(clIdx[bigC]),
+    note:()=>{const mx=Math.max(1,...CLKEYS.map(c=>(clIdx[c]||[]).length));return CLKEYS.map(c=>cmp(fmt('C'+c,'cluster'),(clIdx[c]||[]).length,mx,c===bigC?'acc':'')).join('');}};
   STEPDEF[3]={n:()=>qIdx.length,lab:'条涉及 4 类质量隐患',vb:()=>focusBox(qIdx),
     note:()=>{const mx=Math.max(QCOUNT.ml,QCOUNT.td,QCOUNT.partial,QCOUNT.phys);return cmp('标签错位',QCOUNT.ml,mx,'acc')+cmp('时间轴失配',QCOUNT.td,mx,'acc')+cmp('结构残缺',QCOUNT.partial,mx,'acc')+cmp('人工介入',QCOUNT.phys,mx,'acc');}};
   STEPDEF[4]={n:()=>filtered.length,lab:'条当前筛选',vb:()=>SG_FULL};
@@ -895,6 +968,16 @@ function render(){renderKPIs();renderChips();renderFlags();if(numDirty){renderNu
   renderDist();renderHeatmap();renderCorr();renderScatter();renderClusters();renderRuleGroups();renderQuality();renderGrid();
   if(curStep===4){const n=document.getElementById('stageNum');if(n){n._tok=(n._tok||0)+1;n.dataset.v=filtered.length;n.textContent=filtered.length;}}}
 function init(){
+  const setT=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  const title=typeof (PROFILE&&PROFILE.title)==='string'?PROFILE.title.trim():'';
+  const task=typeof (PROFILE&&PROFILE.task_line)==='string'?PROFILE.task_line.trim():'';
+  setT('mastTitle',title||(EPS.length+' 条示教片段'));
+  setT('mastTask',task);setT('mastN',EPS.length+' 条');
+  setT('sideSub',EPS.length+' 条 · 片段编号稳定 · 只读');setT('tbTotal','/ '+EPS.length+' 条');
+  vis('mastTask',!!task);
+  vis('mastN',!(title&&title.indexOf(String(EPS.length))>=0));
+  const ex=(PROFILE&&PROFILE.examples)||[],qEl=document.getElementById('q');
+  if(qEl&&ex.length)qEl.placeholder=String(ex[0]).slice(0,13)+'...';
   const opts=CATFIELDS.map(f=>`<option value="${f}">${LABEL[f]||f}</option>`).join('');
   document.getElementById('hm-x').innerHTML=opts;document.getElementById('hm-y').innerHTML=opts;
   document.getElementById('hm-x').value='object_category';document.getElementById('hm-y').value='completeness';

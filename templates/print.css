@@ -1,0 +1,37 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e8;color:#151515;font-family:"Microsoft YaHei","SimHei",sans-serif}
+.page{width:210mm;height:296mm;padding:12mm 12mm 12mm;page-break-after:always;position:relative;overflow:hidden;background:#f4f1e8}
+.page:last-child{page-break-after:auto}
+.hd{display:flex;justify-content:space-between;font-size:8pt;color:#7a766a;border-bottom:.5mm solid #151515;padding-bottom:2mm;margin-bottom:4mm}
+.ft{position:absolute;bottom:6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#7a766a;border-top:.3mm solid #d6d0c2;padding-top:2mm}
+h1{font-size:22pt;margin:0 0 2mm;line-height:1.15}
+h2{font-size:13pt;margin:0 0 3mm}
+h3{font-size:10.5pt;margin:3.5mm 0 1.5mm}
+.sub{font-size:9.5pt;color:#7a766a;margin:0 0 3mm}
+.acc{color:#c2410c}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:3mm 0 4mm}
+.kpi b{font-size:18pt;display:block;line-height:1.1}
+.kpi span{font-size:8.5pt;color:#7a766a}
+.brow{display:flex;align-items:center;margin:0 0 1.1mm}
+.bl{width:34mm;font-size:9pt;flex:none;overflow:hidden;white-space:nowrap}
+.bt{flex:1;height:3.2mm;background:#e8e4d8}
+.bt i{display:block;height:100%;background:#151515}
+.bn{width:12mm;text-align:right;font-size:9pt;color:#7a766a;flex:none}
+.two{display:flex;gap:6mm}.two>div{flex:1;min-width:0}
+.two .bl{width:26mm}.two .bn{width:10mm}
+svg{display:block;margin:1mm 0}
+.card{border-left:2.5mm solid #151515;padding:1mm 0 1mm 3mm;margin:0 0 3mm}
+.card .t{font-size:11pt;font-weight:bold}
+.card .n{float:right;font-size:11pt}
+.card .p{font-size:8.5pt;color:#7a766a;margin-top:1mm}
+.qrow{margin:0 0 2.2mm;border-bottom:.2mm solid #d6d0c2;padding-bottom:1.5mm}
+.qrow .t{font-size:10pt}.qrow .n{float:right;font-size:10pt;color:#c2410c}
+.qrow .d{font-size:8.5pt;color:#7a766a;margin-top:.6mm}
+.note{font-size:8.5pt;color:#c2410c;margin:1.5mm 0}
+.ex img{width:100%;border:.3mm solid #d6d0c2}
+.ex p{font-size:9pt;line-height:1.45;margin:1.6mm 0}
+table{border-collapse:collapse;width:100%;font-size:8.5pt}
+td,th{border:.2mm solid #d6d0c2;padding:1.2mm 2mm;text-align:left}
+th{background:#e8e4d8}
+ul{margin:1mm 0;padding-left:5mm}li{font-size:9pt;margin:0 0 1.6mm;line-height:1.4}

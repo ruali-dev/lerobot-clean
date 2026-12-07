@@ -47,7 +47,7 @@ uid 搜索 / 重置 / 导出当前 uid / 复制。
 
 ## 实现约束
 
-- 只改 `scripts/viz_template.html`；`build_html.py` 与 payload 键不动
+- 只改 `templates/viz_template.html`（数据集文案走 `config/report_profile.json`）；`build_html.py` 与 payload 键不动
   （payload 仍带 tier/split/fg/META.presets，但 UI 不再使用）。
 - 质量分组在客户端由现有字段计算：`ml===false`、`td`、`cov<0.8`、`p`、
   `cam==='wrist_only'`、`!ik`、`dur<5||mot<0.05||nf<50`、`to==='significant'`、
