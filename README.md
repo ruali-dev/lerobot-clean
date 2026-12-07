@@ -32,7 +32,7 @@ episodes/*.h5 (read-only throughout)
    │  build_inventory.py        Index episodes by recording timestamp (stable uid)
    ▼
 work/inventory.json
-   │  batch_evidence.py         Kinematic & QC metrics on the 10 Hz aligned grid
+   │  batch_evidence.py         Kinematic & QC metrics on the unified 0.1 s timeline
    │  probe_h5.py / frames.py   12-frame top + wrist overview contact sheets
    │  salvage_partial.py        Recover single-camera or partial-stream episodes
    ▼
@@ -66,7 +66,7 @@ Four core design rules:
 
 **1. Input to the Coding Agent:**
 
-Scripts render a dual-view contact sheet per episode (12 evenly sampled frames each from the top and wrist cameras, with timestamps). The Agent inspects the grid against `SEMANTIC_SCHEMA.md` and emits structured JSON annotations:
+Scripts render a dual-view contact sheet per episode (12 evenly sampled frames each from the top and wrist cameras, with timestamps). The Agent inspects the sheet against `SEMANTIC_SCHEMA.md` and emits structured JSON annotations:
 
 ![Overview frame sheet of one demonstration: top-camera row and wrist-camera row, 12 sampled frames each, 0 to 40 seconds](examples/sheet.jpg)
 
@@ -86,7 +86,7 @@ No backend service needed: a standalone interactive HTML explorer and print-nati
 
 ## Case Study: Auditing 314 Delivery-Cabinet Demonstrations
 
-We ran the full pipeline on 314 private teleoperated episodes (dual cameras, 10 Hz control grid; task: open a delivery cabinet, place the takeout bag on the table, close the door):
+We ran the full pipeline on 314 private teleoperated episodes (dual cameras, frames and control streams aligned on a common 0.1 s timeline; task: open a delivery cabinet, place the takeout bag on the table, close the door):
 
 - **Task completion**: 291 complete, 12 aborted, 7 partial, 3 unclear, 1 failed.
 - **Mislabeled outcomes**: 13 episodes marked `goal_reached` contradicted the video.
@@ -159,7 +159,7 @@ lerobot-clean/
 │   ├── batch_evidence.py       # Resumable batch extraction of metrics & sheets
 │   ├── salvage_partial.py      # Aligns single-camera or structurally incomplete episodes
 │   ├── prepare_worker_input.py # Packages inputs for batched Agent sheet review
-│   ├── add_timeline.py         # Camera-vs-grid span ratios & alignment coverage
+│   ├── add_timeline.py         # Camera-vs-control span ratios & alignment coverage
 │   ├── derive_v11.py           # Rule-based derived boolean flags
 │   ├── select_trainset.py      # Hard quality filters → clean candidate pool list
 │   └── build_html.py / build_print_html.py / build_pdf.py / report_profile.py

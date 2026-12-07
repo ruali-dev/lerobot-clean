@@ -32,7 +32,7 @@ episodes/*.h5（原始数据，全程只读）
    │  build_inventory.py        按录制时间戳生成稳定 uid（不依赖目录名）
    ▼
 work/inventory.json
-   │  batch_evidence.py         计算 10 Hz 对齐网格下的运动学指标
+   │  batch_evidence.py         计算 0.1 s 统一时间轴上的运动学指标
    │  probe_h5.py / frames.py   生成顶视 + 腕部双视角 12 帧总览拼图
    │  salvage_partial.py        抢救单相机或控制流残缺的片段
    ▼
@@ -85,7 +85,7 @@ work/{dataset.jsonl, distributions.json, groups.json, selection.json}
 
 ## 实测案例：314 条外卖柜取袋示教审计
 
-我们在 314 条私有遥操作示教（双相机、10 Hz 控制网格，任务为“打开外卖柜 → 取出袋子放上桌面 → 关门”）上运行了完整流程，核心盘点结果如下：
+我们在 314 条私有遥操作示教（双相机，画面与动作按 0.1 s 步长统一对齐；任务为“打开外卖柜 → 取出袋子放上桌面 → 关门”）上运行了完整流程，核心盘点结果如下：
 
 - **任务完成度**：完整完成 291 条、中途放弃 12 条、部分完成 7 条、无法判定 3 条、失败 1 条。
 - **原始标签错误**：13 条底层标为“成功”的片段与实际画面矛盾。
@@ -158,7 +158,7 @@ lerobot-clean/
 │   ├── batch_evidence.py       # 批量提取确定性数值与拼图（支持断点续跑）
 │   ├── salvage_partial.py      # 处理单相机或控制流残缺的片段
 │   ├── prepare_worker_input.py # 打包 Agent 批量审阅所需的输入文件
-│   ├── add_timeline.py         # 计算相机与控制网格的时间跨度比和覆盖率
+│   ├── add_timeline.py         # 计算相机与控制流的时间跨度比和覆盖率
 │   ├── derive_v11.py           # 基于规则归纳派生二值状态标签
 │   ├── select_trainset.py      # 应用硬性质量过滤规则，生成合格候选集清单
 │   └── build_html.py / build_print_html.py / build_pdf.py / report_profile.py
