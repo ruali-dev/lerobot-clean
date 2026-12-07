@@ -1,0 +1,184 @@
+{
+ "episode": "episode-T2-20261125T121706688545Z.h5",
+ "source": "episodes/<task-dir>/episode-T2-20261125T121706688545Z.h5",
+ "dir": "cab_green",
+ "outcome": "goal_reached",
+ "task_completed": true,
+ "recording_valid": true,
+ "eligibility": {
+  "id": 0,
+  "source": "episode-T2-20261125T121706688545Z.h5",
+  "termination_reason": "goal_reached",
+  "task_completed": true,
+  "recording_valid": true,
+  "task_prompt_attr": "open the cabinet door and pick up the green takeout and close the door",
+  "session_config_sha256": "91bb504be3c57142295ddd924b20e2f53097fa2b93d4906b81fd0a3279dd9076"
+ },
+ "excluded": null,
+ "grid": {
+  "fps": 10,
+  "points": 403,
+  "t0_ns": 1795609027140376064,
+  "span_s": 40.2,
+  "p95_lag_ms": {
+   "camera_top_rgb": 31.61,
+   "camera_wrist_rgb": 31.38,
+   "arm_joint_state": 13.73,
+   "ik_joint_commands": 24.38
+  },
+  "segments_kept": 1
+ },
+ "segments": [
+  {
+   "first_ns": 1795609027140376064,
+   "last_ns": 1795609067340376064,
+   "t0_s": 0.0,
+   "metrics": {
+    "frames": 403,
+    "duration_s": 40.3,
+    "motion_ref_rad_s": 1.0226,
+    "idle_lead_s": 0.0,
+    "idle_trail_s": 0.0,
+    "longest_pause_s": null,
+    "end_motion_ratio": 0.969,
+    "idle_spans": [
+     [
+      27.4,
+      27.7
+     ],
+     [
+      29.5,
+      29.6
+     ]
+    ],
+    "gripper_events": [
+     [
+      18.0,
+      "open"
+     ],
+     [
+      23.2,
+      "close"
+     ],
+     [
+      27.4,
+      "open"
+     ],
+     [
+      29.5,
+      "close"
+     ]
+    ],
+    "gripper_raw_range": [
+     -1.1345,
+     -0.0
+    ],
+    "accel_spikes": [
+     [
+      15.0,
+      21.33
+     ],
+     [
+      15.3,
+      20.77
+     ],
+     [
+      32.6,
+      19.25
+     ]
+    ],
+    "accel_spike_threshold": 18.6,
+    "initial_pose": [
+     -1.09,
+     -0.6244,
+     -0.0565,
+     -2.4275,
+     -0.0779,
+     0.3986,
+     -0.077,
+     0.086
+    ],
+    "final_pose": [
+     -1.0506,
+     -0.4504,
+     0.0509,
+     -2.2032,
+     -0.1452,
+     0.3069,
+     -0.4377,
+     0.078
+    ]
+   },
+   "flags": [
+    {
+     "kind": "truncated_suspect",
+     "t0": 39.3,
+     "t1": 40.3,
+     "severity": "warn"
+    },
+    {
+     "kind": "action_spike",
+     "t0": 14.7,
+     "t1": 15.3,
+     "severity": "warn",
+     "value": 21.33
+    },
+    {
+     "kind": "action_spike",
+     "t0": 15.0,
+     "t1": 15.6,
+     "severity": "warn",
+     "value": 20.77
+    },
+    {
+     "kind": "action_spike",
+     "t0": 32.3,
+     "t1": 32.9,
+     "severity": "warn",
+     "value": 19.25
+    },
+    {
+     "kind": "initial_pose_review",
+     "t0": 0.0,
+     "t1": 0.5,
+     "severity": "info"
+    }
+   ]
+  }
+ ],
+ "main_segment_flags": [
+  {
+   "kind": "truncated_suspect",
+   "t0": 39.3,
+   "t1": 40.3,
+   "severity": "warn"
+  },
+  {
+   "kind": "action_spike",
+   "t0": 14.7,
+   "t1": 15.3,
+   "severity": "warn",
+   "value": 21.33
+  },
+  {
+   "kind": "action_spike",
+   "t0": 15.0,
+   "t1": 15.6,
+   "severity": "warn",
+   "value": 20.77
+  },
+  {
+   "kind": "action_spike",
+   "t0": 32.3,
+   "t1": 32.9,
+   "severity": "warn",
+   "value": 19.25
+  },
+  {
+   "kind": "initial_pose_review",
+   "t0": 0.0,
+   "t1": 0.5,
+   "severity": "info"
+  }
+ ]
+}

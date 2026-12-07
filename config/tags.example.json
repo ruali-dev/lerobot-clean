@@ -1,0 +1,5 @@
+{
+  "_comment": "Optional map: source task-directory name -> short tag used in reports. Copy to config/tags.json (gitignored) and edit for your dataset. If absent, the directory name is used as the tag.",
+  "pick-up-the-object-and-place-it": "pick_place",
+  "open-the-door-and-take-the-item-out": "open_take"
+}

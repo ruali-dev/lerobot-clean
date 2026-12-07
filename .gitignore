@@ -1,0 +1,31 @@
+# Private data & generated artifacts — never publish
+work/
+audit/
+references/
+数据特征可视化-314.html
+聚类报告.md
+训练集筛选方案.md
+config/tags.json
+
+# Raw robot recordings
+*.h5
+*.hdf5
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local scratch
+/tmp_*
+/_*

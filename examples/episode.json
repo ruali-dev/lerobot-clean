@@ -1,0 +1,25 @@
+{
+ "uid": "20261125T121706688545Z",
+ "tag": "cab_green",
+ "object": "green_takeout_bag",
+ "completeness": "complete",
+ "tier": "T1",
+ "numeric": {
+  "duration_s": 40.3,
+  "n_frames": 403,
+  "motion_ref_rad_s": 1.0226,
+  "idle_lead_s": 0.0,
+  "idle_trail_s": 0.0,
+  "longest_pause_s": null,
+  "end_motion_ratio": 0.969,
+  "n_gripper_events": 4,
+  "n_accel_spikes": 3,
+  "max_accel_spike": 21.33,
+  "n_idle_spans": 2,
+  "initial_pose_j4": -2.4275,
+  "coverage_ratio": 1.0,
+  "n_segments": 1
+ },
+ "camera": "dual",
+ "door": "edge_pull"
+}

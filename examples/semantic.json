@@ -1,0 +1,49 @@
+{
+  "uid": "20261125T121706688545Z",
+  "schema_version": "1.0",
+  "object": {
+    "category": "green_takeout_bag",
+    "color": "green",
+    "brand_text": "三餐知味",
+    "count": 1,
+    "notes": "绿色无纺布外卖袋，白色提手，袋身印白色中文字；取出后自立于桌面"
+  },
+  "scene": {
+    "cabinet_present": true,
+    "cabinet_door_initial": "closed",
+    "object_initial_location": "inside_cabinet",
+    "background": "black_curtain",
+    "clutter": "low",
+    "viewpoint_notes": "top 俯视斜角可见柜体全貌与桌面；wrist 近景多数时刻被夹爪指腹/金属横杆遮挡，仅在 3.7-14.7s 看到门板与柜内绿袋"
+  },
+  "initial_state": {
+    "arm_pose": "near_cabinet",
+    "gripper_initial": "open",
+    "object_already_grasped": false
+  },
+  "task": {
+    "observed_goal": "打开白色柜门，取出柜内绿色外卖袋放到桌面，再关闭柜门",
+    "completeness": "complete",
+    "phases_present": ["approach", "open_door", "reach_in", "grasp", "extract", "place", "close_door", "retract"],
+    "phases_missing": [],
+    "completion_evidence": "0s 门关闭且桌面空；3.7-7.3s 门被拉开露出柜内绿袋；14.7-18.3s 手臂伸入柜内；22.0s 袋子已被提出并悬吊在夹爪下方；25.6-29.3s 袋子立于桌面；36.6-40.3s 柜门重新关闭，40.3s 门板完整闭合",
+    "matches_outcome_label": true
+  },
+  "operation": {
+    "grasp_style": "handle_hook",
+    "door_open_method": "edge_pull",
+    "regrasp_count": 1,
+    "placement_target": "table",
+    "strategy_notes": "先拉开门，伸入勾提手把袋提出悬吊搬运，放到桌面后返回柜口关门；gripper_events 18.0开/23.2合(抓袋)、27.4开/29.5合(放袋后再合爪去推门)与画面顺序一致"
+  },
+  "motion_quality_visual": "moderate",
+  "anomalies": [
+    {"type": "shake", "time_s": 15.0, "severity": "info", "description": "accel 尖峰 21.3/20.8 出现在手臂探入柜口时段，画面 14.7-18.3s 未见明显撞击或物体位移，判为快速伸入/接触柜壁的急动"},
+    {"type": "retry", "time_s": 27.4, "severity": "info", "description": "放袋后夹爪再次开合并(27.4-29.5)，29.3s 袋已稳定立于桌面，属二次动作而非抓取失败"}
+  ],
+  "discoveries": "关门阶段(33-36.6s)夹爪是空爪状态用爪背/侧面推门，说明 close_door 不一定伴随新的 gripper close 事件；end_motion_ratio 0.969 与 40.3s 仍在收臂一致",
+  "confidence": 0.82,
+  "frames_used": 12,
+  "needs_refine": false,
+  "refine_reason": null
+}

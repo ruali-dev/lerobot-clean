@@ -1,0 +1,42 @@
+lerobot-clean
+Copyright 2026 lerobot-clean contributors
+
+This product includes software developed by third parties.
+
+================================================================================
+1. Argus — Apache License 2.0
+   Copyright Eric Li / Pantheon Industries, Inc.
+   Repository: https://github.com/Pantheon-Industries-Inc/argus
+   Used as a design reference for stream / timestamp QC checks. No Argus source
+   code is redistributed here. License text: third_party/argus-LICENSE.txt
+   If you use Argus or the labels it produces, cite it per its CITATION.cff:
+     Eric Li. "Argus: A Dense Annotator for Robotics Data." Pantheon Research, 2026.
+
+2. dsh-see-now — Apache License 2.0
+   Copyright 2026 SAOS-3624
+   Design reference for the "Agent reads video via frame sheets" approach.
+   License: third_party/dsh-see-now-LICENSE.txt
+   NOTICE:  third_party/dsh-see-now-NOTICE.txt
+
+3. let-ai-read-video (video-watch) — MIT License
+   Copyright (c) 2026 xiaohui5206
+   Design reference for the SKILL / Agent video-reading workflow.
+   License: third_party/let-ai-read-video-LICENSE.txt
+   NOTICE:  third_party/let-ai-read-video-NOTICE.txt
+
+4. claude-video — MIT License
+   Copyright (c) 2026 Bradley Bonanno
+   Repository: https://github.com/bradautomates/claude-video
+   Design reference for skill-based video understanding.
+   License: third_party/claude-video-LICENSE.txt
+
+================================================================================
+Note on LeRobot Data Curation:
+   The motion-metric design was informed by LeRobot Data Curation (a FiftyOne
+   plugin that ranks LeRobot episodes worst-first). At the time of consulting it
+   distributed NO license file, so NO source code from it is redistributed here.
+   scripts/metrics.py is an independent implementation of standard signal-
+   processing algorithms (joint speed, idle segmentation, MAD acceleration
+   outliers, gripper hysteresis), verified behaviour-equivalent to the prior
+   internal version by differential testing.
+================================================================================
