@@ -110,6 +110,10 @@ python scripts/select_trainset.py
 
 # 6. visualize (single offline HTML)
 python scripts/build_html.py
+
+# 7. print-friendly A4 PDF (headless Edge; absolute paths required)
+python scripts/build_print_pdf.py
+#    no-browser fallback (raster A4 pages): python scripts/build_pdf.py
 ```
 
 ## Expected episode schema
