@@ -1,0 +1,51 @@
+{
+  "title": "314 条示教片段",
+  "subtitle": "客观特征 · 分布 · 关联 · 运动聚类 · 数据质量",
+  "task_line": "外卖柜取袋任务 · 双相机 · 10 Hz · 稳定 uid（录制时间戳）",
+  "html_title": "外卖柜演示数据 · 客观特征与质量画像 · 314",
+  "running_head": "314 条示教片段 · 客观特征与质量画像",
+  "footer": "lerobot-clean · 数据客观画像（训练决策见训练集筛选方案）",
+  "out_html": "explorer.html",
+  "out_pdf": "report.pdf",
+  "labels": {
+    "object_category": {
+      "paper_takeout_bag": "纸质外卖袋",
+      "green_takeout_bag": "绿色外卖袋",
+      "plastic_bag_other": "其他塑料袋",
+      "other": "其他物体",
+      "unknown": "未知"
+    },
+    "tag": {
+      "cab_takeout_A": "外卖柜批次A",
+      "cab_takeout_B": "外卖柜批次B",
+      "cab_takeout_C_v2": "外卖柜批次C(v2)",
+      "cab_green": "绿袋批次",
+      "loose": "散放批次",
+      "pick_delivery_bag": "取袋批次",
+      "pick_place_close": "取放关门批次"
+    },
+    "cluster": {
+      "C0": "慢速·多次重抓型",
+      "C1": "长时·多停顿型",
+      "C2": "短片段型",
+      "C3": "收尾空等型",
+      "C4": "流畅·干净型"
+    }
+  },
+  "object_colors": {
+    "paper_takeout_bag": "#151515",
+    "green_takeout_bag": "#3f5a6b",
+    "plastic_bag_other": "#7d8c55",
+    "other": "#b4622c",
+    "unknown": "#a29b8d"
+  },
+  "examples": [
+    "20261125T121706688545Z"
+  ],
+  "quality_desc": {
+    "label": "outcome 标 goal_reached 但画面零运动/门未关/人手取袋",
+    "phys": "人手移动物体/柜体或接管收尾",
+    "topocc": "top 被人体/设备长时间遮挡"
+  },
+  "examples_auto": false
+}

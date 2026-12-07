@@ -45,7 +45,8 @@ schema 显示；不同任务若扩展了 schema，可相应调整。
 | `labels.<field>` | 字段取值 → 中文显示。含 `object_category`、`completeness`、`camera_config`、`intervention_level`、`human_in_loop`（三态）、`door_open_method`、`grasp_style`、`extract_strategy`、`placement_target`、`motion_quality_visual`、`tag`、`cluster`（键 `C0`…`C4`）、`anomaly_type` |
 | `object_colors` | 物体类别 → 十六进制色（散点 / 卡片着色）；为空则用回退调色板 |
 | `cluster_colors` | 聚类 `C0`…`C4` → 十六进制色 |
-| `examples` | 示例片段 uid 列表；不足 3 个时自动补「干净完整」与「标签错位」各一 |
+| `examples` | 示例片段 uid 列表；`examples_auto` 为 true 时不足 3 个自动补「干净完整」与「标签错位」各一 |
+| `examples_auto` | 默认 true；设为 false 则示例页只展示 `examples` 列出的片段（公开案例只放行授权片段时用） |
 | `methods` | 「方法与口径」条目列表，支持占位符 `{n}` `{n_phys}` `{hv_true}` `{lp_max}`（由数据填充） |
 | `quality_desc.<id>` | 质量问题描述，支持 `{wrist}` `{noik}` `{short}` `{zero}` |
 | `distributions.left/right` | 分布页两栏显示的字段与栏标题（`field` + `label`），可换任务的操作词汇 |

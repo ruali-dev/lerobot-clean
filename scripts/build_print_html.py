@@ -253,7 +253,8 @@ def main():
                 Q['ano_' + t] += 1; seen.add(t)
         for t in seen: anoep[t] += 1
     clmap = {u: c['cluster'] for c in g['numeric_clusters'] for u in c['uids']}
-    pages = []; TOTAL = 9
+    ex = B.example_uids(rows, dv)
+    pages = []; TOTAL = 6 + len(ex)
     # P1
     kpis = [('示教片段', n), ('完整完成', comp.get('complete', 0)), ('双相机', cam.get('dual', 0)), ('人工介入', Q['phys']),
             ('标签错位', Q['label']), ('时间轴失配', Q['td']), ('结构残缺', Q['partial']), ('需细查', Q['nr'])]
@@ -352,7 +353,6 @@ def main():
     b += '<h3>人员入镜 × 介入等级</h3>' + heatmap([B.IL[k] for k in iks], [B.HV[k] for k in hks], hmat, rowmm=6)
     pages.append(page(5, TOTAL, '质量问题', b))
     # P6-8 examples
-    ex = B.example_uids(rows, dv)
     byuid = {r['uid']: r for r in rows}
     for i, u in enumerate(ex):
         r = byuid[u]; sem = r['semantic']; nn = r['numeric'] or {}; op = sem.get('operation') or {}; tk = sem.get('task') or {}
@@ -395,7 +395,7 @@ def main():
     for fld, mp in [('物体', B.OBJ), ('完整性', B.COMP), ('相机', B.CAM), ('介入', B.IL), ('开门', B.DOOR), ('提取', B.EXT), ('运动质量', B.MQ)]:
         b += '<tr><td>%s</td><td>%s</td></tr>' % (fld, '；'.join('%s→%s' % (k, v) for k, v in mp.items()))
     b += '</table>'
-    pages.append(page(9, TOTAL, '方法与口径', b))
+    pages.append(page(TOTAL, TOTAL, '方法与口径', b))
     html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>%s</style></head><body>%s</body></html>' % (CSS, ''.join(pages))
     src = os.path.join(WORK, '_print_native.html')
     open(src, 'w', encoding='utf-8').write(html)

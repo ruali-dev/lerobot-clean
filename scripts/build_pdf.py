@@ -80,12 +80,13 @@ def example_uids(rows, dv):
             if r['uid'] not in uids and pred(r):
                 return r['uid']
         return None
-    clean = pick(lambda r: r['completeness'] == 'complete' and r['camera_config'] == 'dual'
-                 and V(dv[r['uid']], 'intervention_level') == 'none')
-    bad = pick(lambda r: r.get('matches_outcome_label') is False)
-    for u in (clean, bad):
-        if u and u not in uids:
-            uids.append(u)
+    if P.get('examples_auto', True):
+        clean = pick(lambda r: r['completeness'] == 'complete' and r['camera_config'] == 'dual'
+                     and V(dv[r['uid']], 'intervention_level') == 'none')
+        bad = pick(lambda r: r.get('matches_outcome_label') is False)
+        for u in (clean, bad):
+            if u and u not in uids:
+                uids.append(u)
     return uids[:3]
 
 
@@ -284,8 +285,9 @@ def main():
         for a in (sem.get('anomalies') or []):
             t = a.get('type')
             if t in ('miss_grasp', 'slip', 'drop', 'collision'): Q['ano_' + t] += 1
+    ex_uids = example_uids(rows, dv)
     pages = []
-    TOTAL = 9
+    TOTAL = 6 + len(ex_uids)
     # ---- P1 overview ----
     p = Page(1, TOTAL, '概览'); pages.append(p)
     p.d.text((M, p.y), P['title'], font=F(72), fill=INK); p.y += 92
@@ -427,7 +429,6 @@ def main():
     p.text('注：人员入镜 %d 条属遥操作采集常态，不等于人工介入；真正物理介入仅 %d 条。' % (hv.get('True', 0), Q['phys']), sz=21, fill=ACC)
     p.footer()
     # ---- P6-8 examples ----
-    ex_uids = example_uids(rows, dv)
     byuid = {r['uid']: r for r in rows}
     for i, u in enumerate(ex_uids):
         p = Page(6 + i, TOTAL, '示例 %d' % (i + 1)); pages.append(p)
@@ -460,7 +461,7 @@ def main():
         if isinstance(disc, str): p.text('发现：%s' % disc[:110], sz=20, fill=MUT)
         p.footer()
     # ---- P9 methods ----
-    p = Page(9, TOTAL, '方法与口径'); pages.append(p)
+    p = Page(TOTAL, TOTAL, '方法与口径'); pages.append(p)
     p.title('方法与口径', '可复现、可审计的数据画像')
     lp_max = max((lp_len(r['numeric'] or {}) for r in rows), default=0.0)
     mstats = {'n': n, 'n_phys': Q['phys'], 'hv_true': hv.get('True', 0), 'lp_max': '%.1f' % lp_max}

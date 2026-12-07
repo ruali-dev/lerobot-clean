@@ -56,6 +56,7 @@ DEFAULT = {
     "object_colors": {},
     "cluster_colors": {"C0": "#f778ba", "C1": "#ffa657", "C2": "#79c0ff", "C3": "#d2a8ff", "C4": "#56d364"},
     "examples": [],
+    "examples_auto": True,
     "methods": [
         "稳定标识 uid=录制时间戳；目录路径仅作可变元数据；按 uid 断点续扫；源录制只读。",
         "原始数值/HDF5 attrs 与 Agent 语义推断分离存储，互不覆盖。",

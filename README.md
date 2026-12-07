@@ -76,6 +76,7 @@ SEMANTIC_SCHEMA.md  the Agent semantic annotation contract
 SKILL.md            instructions for a Coding Agent to run the whole workflow
 config/             tags.example.json + report_profile.example.json (copy & fill for your dataset)
 examples/           one frame sheet + its Agent analysis + numeric metrics
+examples/case-study-314/  real 314-episode run: interactive HTML + A4 PDF + profile
 docs/development.md architecture, data contracts, extending to other backends
 docs/display_glossary.md  unified natural-Chinese display wording (reader-facing)
 docs/viz_content_spec.md  HTML scope: objective features / quality, not training decisions
@@ -83,8 +84,9 @@ docs/report_templates.md  reusable visualization & A4 report templates (profile 
 third_party/        licenses of consulted reference projects
 ```
 
-`work/`, `audit/` and generated reports are **gitignored** — they hold private
-dataset artifacts and are never published.
+`work/`, `audit/` and the full private reports are **gitignored**. A redacted
+public subset of one real run lives in
+[`examples/case-study-314/`](examples/case-study-314/).
 
 ## Quickstart
 
@@ -154,6 +156,17 @@ same `(timestamps, data, columns)` contract — see `docs/development.md`.
 sheet (`sheet.jpg`), the Agent's semantic analysis (`semantic.json`) and the
 deterministic metrics (`metrics.json`). It shows a green takeout bag being taken
 out of a cabinet and the door closed — a clean T1-core episode.
+
+## Case study
+
+[`examples/case-study-314/`](examples/case-study-314/) documents a full run on
+314 delivery-cabinet demonstrations: 291 complete, 13 mislabeled outcomes,
+24 structurally incomplete episodes, 86 episodes with a person in frame but
+only 9 real interventions, five motion styles, and a proposed 184/20 train/val
+split. It ships the interactive explorer and the 7-page A4 PDF produced by the
+reusable templates, together with the filled report profile.
+
+![interactive explorer](examples/case-study-314/assets/explorer.png)
 
 ## License & attribution
 

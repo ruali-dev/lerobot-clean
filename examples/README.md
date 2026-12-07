@@ -1,5 +1,8 @@
 # Example episode
 
+For a full-dataset run (314 episodes) with the interactive HTML and A4 PDF
+reports, see [`case-study-314/`](case-study-314/).
+
 A single complete demonstration, shown end to end: the deterministic evidence the
 scripts produce, and the semantic judgment the Coding Agent writes after reading
 the frame sheet.
